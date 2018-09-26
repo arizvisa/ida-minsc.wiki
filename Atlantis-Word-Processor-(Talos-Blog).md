@@ -14,7 +14,8 @@ The plugin itself is hosted [here](https://github.com/arizvisa/ida-minsc) with d
 
 When first opening the "awp.exe" file in Atlantis Word Processor, IDA will begin to process it. Once IDA has finished its processing, the plugin will kick in and begin to build its tag cache. The tag cache is utilized specifically for tagging and querying tags. During this process, the plugin will iterate through all of the comments available in the database, while updating an internal cache and showing its progress. Once this is complete, the user may begin the reversing process.
 
-[ progress.png ] 
+![Progress bar shown during build of database](_images/progress.png)
+<p align="center">Progress bar shown during build of database</p>
 
 # Tagging all the classes and their sizes
 
@@ -29,13 +30,13 @@ All Delphi applications will typically include a class called "TObject". This cl
 
 If we double-click the address or symbol for "_cls_System_TObject", IDA will then navigate to the the specified address. This will then look like Figure 1 below, which represents our "TObject". If we cross-reference this (Ctrl+X) we can see that this string is referenced by an address right next to it at 0x401070. This represents the actual class definition in Delphi. This address is what is referenced by classes that inherit "TObject".
 
-[ match-TObject.png ] 
-Figure 1
+![Figure 1](_images/match-TObject.png)
+<p align="center">Figure 1</p>
 
 Once we have this address, we can again grab its references to see all the classes that inherit "TObject" — it appears that there's about 122 of them. If we pick one at random, we'll see what looks like some kind of structure. This structure begins with a self-reference, and includes a number of functions that can be called. In Delphi, this self-reference is used to distinguish between default functions that are used to control the object's scope and functions. If we follow this reference, then the functions above it are related to the standard library, whereas the ones that follow are custom implemented methods.
 
-[ show-TThread.png ] 
-Figure 2
+![Figure 2](_images/show-TThread.png)
+<p align="center">Figure 2</p>
 
 Since the three functions in Figure 2 are related to the standard library, we can see they perform a few tasks if we look over them one-by-one. The third function at address 0x406dec seems to call "CloseHandle", so this is likely a destructor. The first function at address 0x406De4 is typically the constructor. If we select this function and list the references that use it (X), we can see it has 473 references. We're going to use these references to find each class and label them. Before we do that, however, let's take a look in detail at this structure:
 
@@ -161,9 +162,9 @@ With this layout, we can extract the different components of all of the classes 
     Python>    continue            
 
 This will result in all of the Delphi objects in the database being tagged. Tags will utilize the comments in the database so while a user is reversing they can immediately see what the tags associated with a given address may look like. After executing the previous code at the IDAPython command line, the “TThread” object will have the appearance shown in Figure 3.
- 
-[ show-TThread-tagged.png ] 
-Figure 3
+
+![Figure 3](_images/show-TThread-tagged.png) 
+<p align="center">Figure 3</p>
 
 After executing this large block of code, every object in the database should be tagged. This will then allow us to query the database using `database.select()` in order to find a class of a particular size. Please review the `help()` for `database.select` for more information. An example of doing using this to find an object size of 0x38 can be:
 
@@ -180,8 +181,8 @@ Atlantis Word Processor contains an RTF parser. This file format is well-known, 
 
 This takes us directly to the first instance of the "objemb" string. If we cross-reference this (Ctrl+X), it turns out that there's only one reference that uses it. This takes us to the following list of string references in Figure 4.
 
-[ search-objemb.png ] 
-Figure 4
+![Figure 4](_images/search-objemb.png)
+<p align="center">Figure 4</p>
 
 Since this doesn't have a reference, let's quickly navigate to the previous defined label that IDA has made. This label will exist due to IDA having disassembled code that references that particular address. To do this, we can use functionality within the `database.address` namespace. These are the `nextlabel()` and `prevlabel()` functions. We can use them by typing the following at the IDAPython command line:
 
@@ -198,8 +199,8 @@ Let's also name the array at the current address as well by using `database.name
 
 However, it looks like some of this array's elements weren't marked by IDA as actual strings as in Figure 5:
 
-[ array-nonstrings.png ]
-Figure 5
+![Figure 5](_images/array-nonstrings.png)
+<p align="center">Figure 5</p>
 
 We can quickly fix this by iterating through all the addresses in this array, undefining the address, and then re-defining it as a string in the same way one would do it manually. This can be done with the following at the IDAPython command line:
 
@@ -331,8 +332,8 @@ Now that we have a sorted list of all of the functions that have the most switch
     Python>_, ea = results[-1]
     Python>go(ea)
 
-[ show-switch.png ] 
-Figure 6
+![Figure 6](_images/show-switch.png)
+<p align="center">Figure 6</p>
 
 It looks like we got lucky and found something that looks like a parser, or really a tokenizer that has a switch with a bunch of cases. Let's double-check our switch count via a call to `function.tag()`.
 
@@ -368,8 +369,8 @@ One issue with this, however, is that more than one token can be handled by each
 
 This results in the list of tokens handled by each case being tagged with the name "token". If we ever need to locate the handlers again or the tokens that are handled by each case, we can simply use `function.select` again to grab them. In Figure 7, the handler for cases 66, 68, 69, 183, and 427 has a number of tokens associated with it.
 
-[ tagged-tokens.png ] 
-Figure 7
+![Figure 7](_images/tagged-tokens.png)
+<p align="center">Figure 7</p>
 
 The next thing we're going to do is iterate through each of the addresses that we've tagged with "token" in order to find the first call instruction. We'll also look for an unconditional branch since we'll assume that if an unconditional branch is found, then the handler is done and branching outside of the switch. To identify an unconditional branch or call instruction, we will use the "instruction" module. Inside this module are the functions `instruction.is_jmp` and `instruction.is_call`. To find the "next" instructions that match one of these, we will use a variation of `database.address.next` that takes a predicate. Now although this might not produce 100 percent accurate results, we are going to go through this manually later. Therefore, accuracy isn't too important in this situation. So, let's query our handlers with `function.select` and then tag the handler's address with the target of its first call instruction using the tag name "rtf-parameter".
 
@@ -487,8 +488,8 @@ In Delphi 2009, a new feature known as "Anonymous Methods" was introduced. This 
 
 In the assembly generated by Delphi, this will look like Figure 8 and will involve passing the frame pointer in the `%ebp` register as the argument to a function. This is so the function can dereference the pointer and use it to calculate the address of the local variable of the frame that is being referenced.
 
-[ show-closure-usage.png ] 
-Figure 8
+![Figure 8](_images/show-closure-usage.png) 
+<p align="center">Figure 8</p>
 
 This can be hectic for the reverser as in some cases the local variables typically initialized in a completely different function. To track this with a debugger, a reverse-engineer might try to determine the scope of the variable and then use a hardware breakpoint to identify the first function that writes to it. If a reverser is doing this statically, however, this can very quickly become a difficult problem to overcome on a large scale.
 
