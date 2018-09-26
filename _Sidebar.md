@@ -1,1 +1,1 @@
-<div align="center"><img src="http://arizvisa.github.io/ida-minsc/_images/hamster.svg" height="5%" width="5%" /></div>
+<div align="center"><img src="http://arizvisa.github.io/ida-minsc/_images/hamster.svg" height="15%" width="15%" /></div>
