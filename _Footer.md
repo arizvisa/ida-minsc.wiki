@@ -5,10 +5,10 @@
         </td>
         <td>
             <ul>
-                <li>Website: https://github.com/arizisa/ida-minsc</li>
-                <li>Documentation: https://arizvisa.github.io/ida-minsc</li>
-                <li>Wiki: https://github.com/arizvisa/ida-minsc/wiki</li>
-                <li>IRC: <code>#eof</code> on EFnet</li>
+                <li>Website: <a href="https://github.com/arizvisa/ida-minsc">https://github.com/arizisa/ida-minsc</a></li>
+                <li>Documentation: <a href="https://arizvisa.github.io/ida-minsc">https://arizvisa.github.io/ida-minsc</a></li>
+                <li>Wiki: <a href="https://github.com/arizvisa/ida-minsc/wiki">https://github.com/arizvisa/ida-minsc/wiki</a></li>
+                <li>IRC: <code>#eof</code> on <a href="http://chat.efnet.org:9090/?nick=user-.&channels=eof&prompt=1&uio=MTY9dHJ1ZSYxMj10cnVlfb">EFnet</a></li>
             </ul>
         </td>
     </tr>
