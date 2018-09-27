@@ -1,1 +1,1 @@
-<div align="center"><img src="http://arizvisa.github.io/ida-minsc/_images/hamster.svg" height="15%" width="15%" /></div>
+<div align="center"><a href="../Mantras"><img src="http://arizvisa.github.io/ida-minsc/_images/hamster.svg" height="15%" width="15%" /></a></div>
