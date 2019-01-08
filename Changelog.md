@@ -1,0 +1,13 @@
+### Changes as of 1/7/2019
+- Merged PR #24 which closes #23.
+  - This adds transparent support for unicode which removes the requirement to encode your strings as UTF-8. All strings are implicitly converted into Python's `unicode` type by assuming that you're feeding it a UTF-8 string. When passing your input to IDA's API, strings are converted back into UTF-8. By avoiding UTF-8 the actual byte values of strings will not change out from underneath you.
+  - Changed the default boolean logic for `function.select` to "Or" so that any queried tags is returned. To select only addresses that contain all the desired tags, use "And".
+  - Promoted some of the logs for the `misc` and `custom` modules to actual print statements so that they aren't hidden if a user changes their default logging level.
+  - Changed the `__repr__()` methods for structure members so that they emit just a single-line of information. To dump all members of a structure, one can still use the structure's `.members` property.
+  - Some bugs with instruction operands that are structure offsets was fixed. When specifying a path to a non-existent structure member, the path was calculated incorrectly. This was fixed by finding the nearest member, and leaving the leftover size as the final offset into the member.
+  - The `ref_t` class was not handling "rw" references correctly due to the "r" flag being implicit.
+  - Fixed a bug in `structure.members_t.by_fullname()` when emitting an error for a member when it is not found.
+  - Fixed a bug in `segment.search` due to a type-o.
+  - Implemented `function.frame.new()` for adding a new frame to a function.
+  - When reading from a function without a frame, `custom.tags.read.frame()` used to fail too hard. This has been changed to fail softly whilst informing the user.
+  - When `custom.tags.apply.frame()` is applied to a function, missing frame members were skipped whilst warning the user. Now it will atempt to create the frame and any members if they do not exist.
