@@ -62,11 +62,10 @@ As mentioned before, this structure contains a self-reference at [1]. This refer
 To do this, we will use the `database.set.integer` namespace to make the first byte a `uint8_t` for the length. For the rest of the string, we’ll use `database.set.string` with the length to turn the address into a string of the specified length. 
 
     Python>def set_pascal_string(ea):
-    Python>    ch = db.set.i.uint8_t(ea)
+    Python>    ch = db.set.integer.uint8_t(ea)
     Python>    return db.set.string(ea + 1, ch)
 
-After this is done, we can then use `database.get.string` to read it back if we want.
-Despite the `database.set` namespace returning the values that have been created, we can do the inverse of the code specified above with the following.
+After this is done, we can then use `database.get.string` to read it back if we want. Despite the `database.set` namespace returning the values that have been created, we can do the inverse of the code specified above with the following. To avoid having to type in `database.get.integer`, we can just use the shorter alias `database.get.i`.
 
     Python>def get_pascal_string(ea):
     Python>    ch = db.get.i.uint8_t(ea)
@@ -184,7 +183,7 @@ This takes us directly to the first instance of the "objemb" string. If we cross
 ![Figure 4](_images/search-objemb.png)
 <p align="center">Figure 4</p>
 
-Since this doesn't have a reference, let's quickly navigate to the previous defined label that IDA has made. This label will exist due to IDA having disassembled code that references that particular address. To do this, we can use functionality within the `database.address` namespace. These are the `nextlabel()` and `prevlabel()` functions. We can use them by typing the following at the IDAPython command line:
+Since this doesn't have a reference, let's quickly navigate to the previous defined label that IDA has made. This label will exist due to IDA having disassembled code that references that particular address. To do this, we can use functionality within the `database.address` namespace. These are the `nextlabel()` and `prevlabel()` functions. We can use them by typing the following at the IDAPython command line. To avoid typing in the whole `database.address` namespace, we can again use its alias as `database.a`.
 
     Python>go(db.a.prevlabel())
 
@@ -259,7 +258,7 @@ Now we should be at the definition of "gv_rtfTokenArray(213)". If we cross-refer
     CODE:00431DF5 000 C3                                retn
     CODE:00431DF5                       sub_431D38      endp
 
-This instruction reads the token array address and then writes it to another global at [15]. Since this is just a pointer to our array, let's name this address, as well. Rather than using IDA's "Rename address" dialog, or double-clicking on "dword_6785EC" and then using `database.name` with the current address, we'll actually extract the address directly from the instruction's operand. This can be done via the `instruction.op` function. If we select the address 0x431ddc, our global token array will reside in the first operand of the current instruction. We can extract its operand as a named tuple at the IDAPython command line with:
+This instruction reads the token array address and then writes it to another global at [15]. Since this is just a pointer to our array, let's name this address, as well. Rather than using IDA's "Rename address" dialog, or double-clicking on "dword_6785EC" and then using `database.name` with the current address, we'll actually extract the address directly from the instruction's operand. This can be done via the `instruction.op` function. If we select the address 0x431ddc, our global token array will reside in the first operand of the current instruction. We can extract its operand as a named tuple at the IDAPython command line with the following.
 
     Python>ins.op(0)
     OffsetBaseIndexScale(offset=6784492L, base=None, index=None, scale=1)
@@ -311,11 +310,11 @@ Now that we have defined a function that can tag a function in the IDA database 
     Python>for ea in db.functions():
     Python>    tag_switches(ea)
 
-This might take a while, so, it'd be helpful if we can see the current progress. There's a tool provided by IDA-minsc within the "tools" module that we can use. This is `tools.map`, and takes a callable as its parameter. To use this, we can use the following, if we prefer:
+This might take a while, so, it'd be helpful if we can see the current progress. There's a tool provided by IDA-minsc within the "tools" module that pretty much implements this same logic that we can use. This is `tools.map`, and takes a callable as its parameter. To use this, we can type in the following at the Python prompt, if we prefer:
 
     Python>_ = tools.map(tag_switches)
 
-Now that we have each function with any switches tagged, we can query the entire database in order to sort them. Although we can use the "key" keyword of Python's `sorted` function, we'll just organize our query results so that the first entry is the total number of switches belonging to each function. Afterward, we'll sort them using `sorted`, and then look at the last element which should have the most cases.
+Now that we have each function with any switches tagged, we can query the entire database in order to sort them. Although we can use the "key" keyword of Python's `sorted` function, we'll just organize our query results so that the first entry is the total number of switches belonging to each function. Afterward, we'll sort them using `sorted`, and then look at the last element which should have the most combined switch cases.
 
     Python>results = []
     Python>for ea, tags in db.select('switch.cases'):
@@ -325,7 +324,7 @@ Now that we have each function with any switches tagged, we can query the entire
     Python>len(results)
     162
 
-Now that we have a sorted list of all of the functions that have the most switches, we can look at the last element to see what we found. Let's extract the address from the last result, and then navigate to it (Figure 6).
+Now that we have a sorted list of all of the functions that have the most switch cases, we can look at the last element to see what we found. Let's extract the address from the last result, and then navigate to it (Figure 6).
 
     Python>results[-1]
     (294, 5797552)
