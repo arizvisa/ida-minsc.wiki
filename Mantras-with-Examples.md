@@ -40,112 +40,115 @@ where they're needed.
 ## Examples
 
   * I don't remember how to interact with the first operand of this instruction.
-    * I need to change the first operand's type to a stack variable:
-        ```
-        instruction.op_stack(0)
-        ```
-    * I want to find all the other references to this operand:
-        ```
-        instruction.op_refs(0)
-        ```
-    * I want to make this operand a hexadecimal number:
-        ```
-        instruction.op_hex(0)
-        ```
-    * I want to get the hexadecimal number of this operand:
-        ```
-        print(instruction.op_hex(0))
-        ```
-    * What type is this operand again:
-        ```
-        print(instruction.op_type(0))
-        ```
-    * Is this operand being written to:
-        ```
-        'w' in instruction.op_state(0)
-        ```
-    * How is IDA rendering this operand:
-        ```
-        print(instruction.op_repr(0))
-        ```
+    * But, I need to change the first operand's type to a stack variable.
+      ```
+      instruction.op_stack(0)
+      ```
+    * I want to find all the other references to this operand.
+      ```
+      instruction.op_refs(0)
+      ```
+    * I want to make the first operand a hexadecimal number.
+      ```
+      instruction.op_hex(0)
+      ```
+    * I want to output the hexadecimal value of this operand.
+      ```
+      print(instruction.op_hex(0))
+      ```
+    * I want to output the type of this operand.
+      ```
+      print(instruction.op_type(0))
+      ```
+    * Is this operand being written to?
+      ```
+      'w' in instruction.op_state(0)
+      ```
+    * How is IDA rendering this operand?
+      ```
+      print(instruction.op_repr(0))
+      ```
 
   * I want to change the type of a structure member, but I don't remember anything
     about IDA's structure api in order to determine the structure's identifier, or
     even it's complete name.
     * How should I identify a structure that I want to use?
       1. First I'll list them.
-         * I don't remember what I have, so I'll list them with:
-             ```
-             structure.list()
-             ```
-         * I know it starts with an underscore, so I'll use:
-             ```
-             structure.list('_*')
-             ```
-         * I have a regex that I remember, so I'll try:
-             ```
-             structure.list(regex='_?LIST*')
-             ```
+         * I don't remember what I have, so I'll just list everything.
+           ```
+           structure.list()
+           ```
+         * I know it starts with an underscore, so I'll list everything prefixed
+           with an underscore.
+           ```
+           structure.list('_*')
+           ```
+         * I have a regex for the structures I want to list.
+           ```
+           structure.list(regex='_?LIST*')
+           ```
       2. Now I can assign it to a variable.
-         * I know exactly what I'm looking for:
-             ```
-             st = structure.by('_LIST_ENTRY')
-             ```
-         * I know it's the 5th structure:
-             ```
-             st = structure.by(index=5)
-             ```
+         * I know the exact name of the structure I want to fetch.
+           ```
+           st = structure.by('_LIST_ENTRY')
+           ```
+         * I want the 5th structure in my structure list.
+           ```
+           st = structure.by(index=5)
+           ```
     * I want to display this structure's members in order to locate a particular one.
-      * I don't remember what it has defined, so I'll just display it:
-          ```
-          print(st.members)
-          ```
-      * I think it's the member at offset 0x10:
-          ```
-          print(st.members.by_offset(0x10))
-          ```
-      * It's definitely the third member:
-          ```
-          print(st.members[3])
-          ```
+      * I don't remember what fields are defined, so I'll just display it.
+        ```
+        print(st.members)
+        ```
+      * I want to know the member at offset 0x10.
+        ```
+        print(st.members.by_offset(0x10))
+        ```
+      * My field is the third member of the structure.
+        ```
+        print(st.members[3])
+        ```
     * I'm pretty sure the member I want has "ptr" somewhere in its name.
-      * I'll assign it to a variable:
-          ```
-          mem = st.members.by(like='*ptr*')
-          ```
+      * Let me save the member to a variable.
+        ```
+        mem = st.members.by(like='*ptr*')
+        ```
     * This member needs some of its attributes to be modified.
-      * I'll modify its name by adding a prefix:
-          ```
-          mem.name = 'p', mem.name
-          ```
+      * I want to modify the name of the member by prefixing it with "p".
+        ```
+        mem.name = 'p', mem.name
+        ```
       * It needs to be a 3-element array of 32-bit integers, but I have no idea
         what magic spell of flag combinations to use to get IDA to understand me.
-        1. I know that 32-bits is 4 bytes in size, so I can use the type:
-             ```
-             (int, 4)
-             ```
-        2. This array has 3 elements, so I can use the list like:
-             ```
-             [mytype, 4]
-             ```
-        3. Now I can change the member type with:
-             ```
-             mem.type = [(int, 4), 3]
-             ``` 
-      * I'll change its type to a pointer:
-          ```
-          mem.typeinfo = 'void*'
-          ```
+        1. I know that 32-bits is 4 bytes in size, so my type should look like
+           the following.
+           ```
+           mytype = (int, 4)
+           ```
+        2. This array has 3 elements, so I need to wrap my type in a list.
+           ```
+           [mytype, 4]
+           ```
+        3. I'll just assign the full type directly to the member.
+           ```
+           mem.type = [(int, 4), 3]
+           ``` 
+      * I want the member type to be a void pointer.
+        ```
+        mem.typeinfo = 'void*'
+        ```
     * The second instruction operand of the current instruction is actually pointing
       into this member.
-      * I'll just tell IDA that the second operand (1) is using this member with:
-          ```
-          instruction.op_structure(ea, 1, mem)
-          ```
-      * To display the structure offset of this operand, I'll display it with:
-          ```
-          print(instruction.op_structure(1))
-          ```
+      * I'll just inform IDA that the second operand (1) of the instruction is
+        referencing the member.
+        ```
+        instruction.op_structure(ea, 1, mem)
+        ```
+      * To display the structure offset of this operand, I'll print it.
+        ```
+        print(instruction.op_structure(1))
+        ```
 
 # Long modules/namespaces/functions slow down my typing because I don't know how to touch-type and have a terrible WPM.
 
@@ -171,33 +174,37 @@ their reversing sessions.
     I don't want to have to type the same code all the time. To avoid this, I'll
     add some code to my `$HOME/.idapythonrc.py` file so that it's always available.
     1. I'll first add a function that dumps a switch to my rc-file.
-       * I'll call it "dump_switch":
-           ```
-           def dump_switch(switch):
-               print('\n'.join('%#x: %x'% (case, switch.case(case)) for case in switch.cases))
-           ```
+       * Let's define a function called "dump_switch" that will just print out every case number and address.
+         ```
+         def dump_switch(switch):
+             print('\n'.join('%#x: %x'% (case, switch.case(case)) for case in switch.cases))
+         ```
     2. Now I'll use that function to define something that dumps all the switches in
        a function.
-       * First I'll define it:
-           ```
-           def dump_switches(ea):
-           ```
-       * Next I'll iterate through the switches:
-           ```
-           for switch in function.switches(ea):
-           ```
-       * Now I can call my "dump_switch" function:
-           ```
-           dump_switch(switch)
-           ```
-    3. Now whenever I want to display switches, I can just type:
+       * I'll start writing a "dump_switches" function.
          ```
-         dump_switches(h())
+         def dump_switches(ea):
          ```
-       * Better yet, I can map this to a hotkey:
-           ```
-           ui.keyboard.map('ctrl+a', dump_switches)
-           ```
+       * First I'll need to iterate through all the switches in a function `ea`.
+         ```
+         def dump_switches(ea):
+             for switch in function.switches(ea):
+         ```
+       * Now I can call "dump_switch" for every switch in my function.
+         ```
+         def dump_switches(ea):
+             for switch in function.switches(ea):
+                 dump_switch(switch)
+             return
+         ```
+    3. Whenever I want to display a switch, I can just call the function directly.
+       ```
+       dump_switches(h())
+       ```
+       * I'm going to use this a lot, so I might as well map it to a hotkey.
+         ```
+         ui.keyboard.map('ctrl+a', dump_switches)
+         ```
 
 # I will avoid referring to documentation because I already have hundreds of tabs that I need to go through.
 
@@ -239,18 +246,18 @@ and the `database.set.integer.uint32_t` functions.
     * Context is "database"
     * Verb/action is "set"
     * Type is an integral "uint16_t"
-    * My function is therefore:
-        ```
-        database.set.integer.uint16_t
-        ```
+    * The function I'll need to call should set an "uint16_t".
+      ```
+      database.set.integer.uint16_t(ea)
+      ```
   * I want to get a `single` at an address in the "database".
     * Context is "database"
     * Verb/action is "get"
     * Type is a float of type "single"
-    * My function is therefore:
-        ```
-        database.get.float.single
-        ```
+    * The function I'll need to call should set a floating-point "single".
+      ```
+      database.get.float.single(ea)
+      ```
 
 # I'm not sure which parameter goes where, but I'm currently at a particular address or have a basic block selected that should be used.
 
@@ -267,29 +274,29 @@ in order to perform the action requested by the user.
 ## Examples
 
   * I want to disassemble the current basic block that I've selected in a function.
-    * To do this, I can just do:
-        ```
-        print(function.block.disassemble())
-        ```
-    * I want to disassemble all of the basic blocks, so I can do:
-        ```
-        for block in function.blocks():
-            print(function.block.disassemble(block))
-        ```
-    * I want to just output their boundaries, so I can do:
-        ```
-        for left, right in function.blocks():
-            print(hex(left), hex(right))
-        ```
+    * I'll need to get the disassembly of the current block and print it.
+      ```
+      print(function.block.disassemble())
+      ```
+    * If I want to disassemble every baic block and print it.
+      ```
+      for block in function.blocks():
+          print(function.block.disassemble(block))
+      ```
+    * I want to just figure out their boundaries and write them to the screen.
+      ```
+      for left, right in function.blocks():
+          print(hex(left), hex(right))
+      ```
   * I want to know the entrypoint address for some function.
-    * I only know the function's name, so I can use:
-        ```
-        print(function.address(name))
-        ```
-    * I know an address inside it, so I'll just use:
-        ```
-        print(function.address(ea))
-        ```
+    * To get the address of a function I can just grab it from the "function" module.
+      ```
+      print(function.address(name))
+      ```
+    * I'm not sure where the function is at, so I'll just use any address within the function.
+      ```
+      print(function.address(ea))
+      ```
 
 # I know I'll need to recall some list of names when looking at this function, but I don't remember what for.
 
@@ -313,20 +320,20 @@ all comments the user notes in their database are indexed and are queryable.
   * I'm looking at a function that references a bunch of imports within it, and I
     don't want to have to re-decompile to identify them whenever I see it referenced.
     1. First I'll grab the addresses that I'm associating with the function.
-       * I'll assign it to a variable:
-           ```
-           addresses = [ea_of_import1, ea_of_import2, ea_of_import3]
-           ```
+       * I'll assign all the addresses I want to a list.
+         ```
+         addresses = [ea_of_import1, ea_of_import2, ea_of_import3]
+         ```
     2. Next I'll convert them to import names so they're easy to identify.
-       * I'll use a list-comprehension to transform them:
-           ```
-           imports = [ database.imports.name(ea) for ea in addresses ]
-           ```
+       * This way I can use a list-comprehension to transform each address to a name.
+         ```
+         imports = [ database.imports.name(ea) for ea in addresses ]
+         ```
     3. Now I can just tag the function with the import names.
-       * I'll then type in:
-           ```
-           function.tag(ea, 'imports', imports)
-           ```
+       * To save my list of imports, I'll just tag them to the function with the key "imports".
+         ```
+         function.tag(ea, 'imports', imports)
+         ```
 
 # I will use my database as a notepad for all of my RE tools.
 
@@ -343,31 +350,38 @@ in order to use as input for something else.
   * I have a great breakpoint into some parser, but the breakpoint is pretty
     complex and is the second set of a bunch of breakpoints that I'm using.
     * First I'll need to tag it.
-      1. Let me type in the breakpoint:
-           ```
-           value = '.printf "Hit offset: %%x\\n", %#x; .printf "Function name: %s\\n"; g'% (database.offset(), function.name())
-           ```
-      2. Now I can tag the current address:
-           ```
-           database.tag('breakpoint(1)', value)
-           ```
+      1. I have a breakpoint that I commonly use, so I'll assign it into a variable.
+         ```
+         value = '.printf "Hit offset: %%x\\n", %#x; .printf "Function name: %s\\n"; g'% (database.offset(), function.name())
+         ```
+      2. Now that it's in a variable, I'll tag it to the current address I've selected.
+         ```
+         database.tag('breakpoint(1)', value)
+         ```
     * Now if I want to query the entire database for it.
       1. First I'll need to select all functions that reference the "breakpoint(1)"
          tag in their contents.
-         * I can type in:
-             ```
-             for fn, found in database.selectcontents('breakpoint(1)'):
-             ```
-      2. Now I'll need to select the addresses within the function that are tagged with "breakpoint(1)".
-         * I can then type:
-             ```
-             for ea, tags in function.select(fn, 'breakpoint(1)'):
-             ```
+         * I'll need to query all my functions for any instance of the "breakpoint(1)"
+           tag in its contents.
+           ```
+           for fn, found in database.selectcontents('breakpoint(1)'):
+           ```
+      2. Now I'll need to select the addresses within the function that are tagged
+         with "breakpoint(1)".
+         * Now that I've got all the functions, I need to query their contents for
+           "breakpoint(1)".
+           ```
+           for fn, found in database.selectcontents('breakpoint(1)'):
+               for ea, tags in function.select(fn, 'breakpoint(1)'):
+           ```
       3. Finally I can just print out the breakpoint to copy+paste into my debugger.
-         * To include the address:
-             ```
-             print('bp %#x "%s"'% (ea, tags['breakpoint(1)']))
-             ``` 
+         * Now I'll go through each address in the functions' contents, and output
+           the breakpoint.
+           ```
+           for fn, found in database.selectcontents('breakpoint(1)'):
+               for ea, tags in function.select(fn, 'breakpoint(1)'):
+                   print('bp %#x "%s"'% (ea, tags['breakpoint(1)']))
+           ``` 
 
 # I will use keyboard shortcuts and hooks to automate as much of myself as possible.
 
@@ -390,24 +404,26 @@ way that they deem fit.
     * I want to bind this to "Ctrl+A".
       1. First I'll want to create a callable that renames the current function with
          the string pointed to by the second operand.
-         * I'll assign it with:
-             ```
-             F = lambda: function.name(database.get.string(instruction.op(1).offset)))
-             ```
-      2. Now I'll map it to my key combination with:
+         * I need to define a function that renames the current "function" using the
+           string pointed to by the second (1) operand.
            ```
-           ui.keyboard.map('Ctrl+A', F)
+           def F():
+               function.name(database.get.string(instruction.op(1).offset)))
            ```
+      2. I need to map this function definition to a hotkey.
+         ```
+         ui.keyboard.map('Ctrl+A', F)
+         ```
     * I don't remember what keys I've currently bound:
-      * To display my keybindings, I can just type in:
-          ```
-          ui.keyboard.list()
-          ```
+      * Let me list the hotkeys that are currently bound.
+        ```
+        ui.keyboard.list()
+        ```
     * I'm done with that keybinding:
-      * To unmap my binding I can just use:
-          ```
-          ui.keyboard.unmap('Ctrl+A')
-          ```
+      * I'm done with that hotkey for "Ctrl+A" so I can just remove it.
+        ```
+        ui.keyboard.unmap('Ctrl+A')
+        ```
  
 # The cost of a (mental) context-switch for development (or similar) is expensive and is a distraction from my end goals.
 
@@ -432,37 +448,48 @@ identify the relevant pieces of code or data that concerns them.
   * I want to focus only on functions that make allocations, and include signed
     multiplications.
     * I'll first tag functions that use "malloc".
-      1. I can iterate through all the references to an alloc-similar import:
-           ```
-           for ea in database.xrefs.up(database.imports.search('*malloc*')):
-           ```
-      2. Now I can tag their function with:
-           ```
-           function.tag(ea, 'malloc', 'calls malloc at %x'% ea)
-           ```
+      1. I need to find all the xrefs to an import that has "alloc" in its name.
+         ```
+         for ea in database.xrefs.up(database.imports.search('*alloc*')):
+         ```
+      2. Now I can iterate through all of them, and tag the function with a comment
+         for me to read.
+         ```
+         for ea in database.xrefs.up(database.imports.search('*alloc*')):
+             function.tag(ea, 'malloc', 'calls malloc at %x'% ea)
+         ```
     * I'll then tag signed multiplications that use "imul" for its mnemonic.
-      1. I'll need to iterate through all the functions in my database:
-           ```
-           for ea in database.functions():
-           ```
-      2. Now I'll need to iterate through their instructions:
-           ```
-           for ea in function.iterate(ea):
-           ```
-      3. Next I'll need to check the mnemonic:
-           ```
-           if instruction.mnemonic(ea) == 'imul':
-           ```
-      4. I found one, so I need to tag the function with this knowledge:
-           ```
-           function.tag(ea, 'signed-multiply', ea)
-           ```
+      1. I need to iterate through all the functions in the database.
+         ```
+         for ea in database.functions():
+         ```
+      2. Then I need to iterate through all their instructions.
+         ```
+         for ea in database.functions():
+             for ea in function.iterate(ea):
+         ```
+      3. This way I can then check the instruction's mnemonic for "imul".
+         ```
+         for ea in database.functions():
+             for ea in function.iterate(ea):
+                 if instruction.mnemonic(ea) == 'imul':
+         ```
+      4. Now that I've found one, I'll just tag the function with this knowledge.
+         ```
+         for ea in database.functions():
+             for ea in function.iterate(ea):
+                 if instruction.mnemonic(ea) == 'imul':
+                     function.tag(ea, 'signed-multiply', ea)
+             continue
+         ```
     * Now I can query for any functions that use both.
-      1. I can search for combinations with:
-           ```
-           for ea, tags in database.select(And=('malloc', 'signed-multiply')):
-           ```
-      2. Now I can output the address and function name:
-           ```
-           print(hex(ea), function.name(ea))
-           ```
+      1. I used a couple of tags, so I'll want to search for ones that use both
+         "malloc" and "signed-multiply".
+         ```
+         for ea, tags in database.select(And=('malloc', 'signed-multiply')):
+         ```
+      2. Now I can iterate through them, and output their address and function name.
+         ```
+         for ea, tags in database.select(And=('malloc', 'signed-multiply')):
+             print(hex(ea), function.name(ea))
+         ```
