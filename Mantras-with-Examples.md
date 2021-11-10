@@ -111,7 +111,7 @@ their reversing sessions.
        * Next I'll iterate through the switches: `for switch in function.switches(ea):`
        * Now I can call my "dump_switch" function: `dump_switch(switch)`
     3. Now whenever I want to display switches, I can just type: `dump_switches(h())`
-       * Better yet, I can map this to a hotkey.
+       * Better yet, I can map this to a hotkey: `ui.keyboard.map('ctrl+a', dump_switches)`
 
 # I will avoid referring to documentation because I already have hundreds of tabs that I need to go through.
 
@@ -179,7 +179,7 @@ in order to perform the action requested by the user.
     * I want to disassemble all of the basic blocks, so I can do:
       `for block in function.blocks(): print(function.block.disassemble(block))`
     * I want to just output their boundaries, so I can do:
-      `for left, right in function.blocks(): print(hex(left), hex(right))
+      `for left, right in function.blocks(): print(hex(left), hex(right))`
   * I want to know the entrypoint address for some function.
     * I only know the function's name, so I can use: `print(function.address(name))`
     * I know an address inside it, so I'll just use: `print(function.address(ea))`
