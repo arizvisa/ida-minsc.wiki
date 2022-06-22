@@ -41,13 +41,13 @@ This isn't updated too often (usually every 3-6 months) as things are needed.
 * the `function.type` namespace has complete support for reading most parameter location types (register, location, scatter)
 * tweaked the documentation or the `function.type` namespace in an attempt to make clear that it can be used on anything that has a prototype
 
-## module: [structure](arizvisa.github.io/ida-minsc/modules/structure.html)
+### module: [structure](arizvisa.github.io/ida-minsc/modules/structure.html)
 * improved support for serialization/deserialization of unions (better error messages when attempting to deserialize a duplicate union)
 * added proper tags support (non-indexed) which includes the global `structure.select` and structure-specific `mystruc.select`
 * (the implicit tags that are returned for these are similar to the rest in that they only track what the user has modified)
 * the (ancient) implementations of `structure.members` and `structure.fragment` now export their information as tags instead of just name and type
 
-## module: [custom](arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules) and [misc]()
+### module: [custom](arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules) and [misc]()
 * the `custom.windbg` module had some minor tweaks to better control the way breakpoints are written
 * added some additional tools for better scraping things out of Qt widgets to the `ui` module
 * added the `ui.message` namespace for displaying modal dialog boxes
