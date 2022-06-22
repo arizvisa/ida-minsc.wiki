@@ -1,12 +1,15 @@
 # Changes and Updates
 
-This isn't updated too often (usually every 3-6 months) as things are needed.
+The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
 ## June 6, 2022 — [87c34c55c4581f5b211104a8db957d7bf0cd42af](../commits/87c34c55c4581f5b211104a8db957d7bf0cd42af)
 
 * Adds proper support for the type libraries via `database.types` as well as some improvements to `function.type` (inputs and outputs to a function)
-* Refactors `ins.op_structure` (structure offsets) into both the `ins.op_structure` and `ins.op_structurepath`. A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath' is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
+
+* Refactors `instruction.op_structure` (structure offsets) into both the `instruction.op_structure` and `instruction.op_structurepath`
+  A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath` is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
+
 * fixed issue [#156](../issues/156) which corrects the way pointer types are applied by pythonic types (also updating the refinfo)
 * added the `location_t` (tuple) for doing arithmetic with a location
 * added the `priorityhxevent` class for receiving notifications from hex-rays (internal, and not instantiated automatically)
