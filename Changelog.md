@@ -9,7 +9,9 @@ This isn't updated too often (usually every 3-6 months) as things are needed.
 * Refactors `ins.op_structure` (structure offsets) into both the `ins.op_structure` and `ins.op_structurepath`. A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath' is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
 * fixed issue [#156](../issues/156) which corrects the way pointer types are applied by pythonic types (also updating the refinfo)
 * added the `location_t` (tuple) for doing arithmetic with a location
-* added the `priorityhxevent` class for receiving notifications from hex-rays (still internal)
+* added the `priorityhxevent` class for receiving notifications from hex-rays (internal, and not instantiated automatically)
+* added this page to the wiki ([changelog](../Changelog))
+* added random snippets page to the wiki ([snippets](../Random-examples-and-snippets))
 
 ### module: [instruction](arizvisa.github.io/ida-minsc/modules/instruction.html)
 * some minor additions to the register promotion and demotion so that the error message is more clear
