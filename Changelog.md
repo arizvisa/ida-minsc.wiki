@@ -1,7 +1,7 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
-# June 6, 2022 — [87c34c55c4581f5b211104a8db957d7bf0cd42af](../commits/87c34c55c4581f5b211104a8db957d7bf0cd42af)
+# June 6, 2022 — [f3c1c2f8e3d8cfb6251cd68f879648561878f8cc](../commits/f3c1c2f8e3d8cfb6251cd68f879648561878f8cc)
 
 * refactored `instruction.op_structure` (structure offsets) into both `instruction.op_structure` [[help](https://arizvisa.github.io/ida-minsc/modules/structure.html#structure.members_t.select)] and `instruction.op_structurepath` [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_structurepath)] 
   A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath` is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
@@ -19,6 +19,8 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * added the `priorityhxevent` class for receiving notifications from hex-rays (internal, and not instantiated automatically)
 * added this page to the wiki ([changelog](../Changelog))
 * added random snippets page to the wiki ([snippets](../Random-examples-and-snippets))
+* added the ability to cancel any progress bars
+* slight fix to the progress bar widget so that it detects whether the GUI is being used
 
 ## module: [instruction](https://arizvisa.github.io/ida-minsc/modules/instruction.html)
 * some minor additions to the register promotion and demotion so that the error message is more clear
