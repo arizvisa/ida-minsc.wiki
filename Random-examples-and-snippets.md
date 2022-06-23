@@ -1,3 +1,5 @@
+Ideally, you'd drop these in your $HOME/.idapythonrc.py file or $YOURIDB/idapythonrc.py so that way you have access to them when you start things up.
+
 # Simple cfuncptr_t tools
 
 ```
