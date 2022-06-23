@@ -29,6 +29,7 @@ def find_addr(vu):
         return citem.f.entry_ea
     raise NotImplementedError(citem.citype)
 
+import internal
 class lvars(object):
     @classmethod
     def __iterate__(cls, D):
