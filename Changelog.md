@@ -1,5 +1,3 @@
-# Changes and Updates
-
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
