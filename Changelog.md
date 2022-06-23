@@ -61,7 +61,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * tweaked the `ui.current.symbol` function to return both an identifier and a `register_t` [[help](https://arizvisa.github.io/ida-minsc/modules/misc-ui.html#ui-current)]
 * the `custom.tags` module was modified to use structure and members tags for each used frame when importing or exporting a database [[help](https://arizvisa.github.io/ida-minsc/modules/custom-tags.html)]
 
-## Feb 22, 2022 
+## Jan 16, 2022 — [406e1114c0c5d92f0d2c3dff7aaac451d4996825](../commits/406e1114c0c5d92f0d2c3dff7aaac451d4996825)
 * tag queries `database.select` [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database.select)], `database.selectcontents` [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database.selectcontents)], `func.select` [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function.select)] are sorted before iterating allowing for predictability via the navigation band arrow
 * implicit tags are __guaranteed__ to be indexed on-demand and can be disabled if desired
 * the hook management classes (`ui.hooks.idb`, `ui.hooks.idp`, `ui.hooks.ui`) have been refactored so that they can be treated like a list where its items are sorted by priority
@@ -85,5 +85,3 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 ## module: [custom](https://arizvisa.github.io/ida-minsc/modules.html#custom-modules) and [misc](https://arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules)
 * the majority of the gui widgets are now accessible and scriptable from the `ui` module [[help](https://arizvisa.github.io/ida-minsc/modules/misc-ui.html)]
 * added the `custom.tagfix.verify` function [[help](https://arizvisa.github.io/ida-minsc/modules/custom-tagfix.html)] and related functionality for verifying the consistency of the tag cache
-
-
