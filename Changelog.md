@@ -1,7 +1,7 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
-## June 6, 2022 — [87c34c55c4581f5b211104a8db957d7bf0cd42af](../commits/87c34c55c4581f5b211104a8db957d7bf0cd42af)
+# June 6, 2022 — [87c34c55c4581f5b211104a8db957d7bf0cd42af](../commits/87c34c55c4581f5b211104a8db957d7bf0cd42af)
 
 * refactored `instruction.op_structure` (structure offsets) into both `instruction.op_structure` [[help](https://arizvisa.github.io/ida-minsc/modules/structure.html#structure.members_t.select)] and `instruction.op_structurepath` [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_structurepath)] 
   A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath` is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
@@ -20,13 +20,13 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * added this page to the wiki ([changelog](../Changelog))
 * added random snippets page to the wiki ([snippets](../Random-examples-and-snippets))
 
-### module: [instruction](https://arizvisa.github.io/ida-minsc/modules/instruction.html)
+## module: [instruction](https://arizvisa.github.io/ida-minsc/modules/instruction.html)
 * some minor additions to the register promotion and demotion so that the error message is more clear
 * added preliminary support for the condition code type to the AArch32/AArch64 processors
 * `op_enumeration` was not returning the previous value when modifying an operand [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_enumeration)]
 * split up the `op_structure` logic into `op_struc` [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_structure)] and `op_strucpath` [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_structurepath)]. one for referring to a structure, the other for a path that's relative to a member (`op_struc` is the number on the left in the operand, `op_strpath` is the number on the right)
 
-### module: [database](https://arizvisa.github.io/ida-minsc/modules/database.html)
+## module: [database](https://arizvisa.github.io/ida-minsc/modules/database.html)
 * added a variety of to the `database.types` namespace for querying and serialization/deserialization of types within a type library [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database.types)]
 * some of the functions from the `database.set` [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database-set)] and `database.get` [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database-get)] namespaces, such as `database.set.array`, `database.get.array`, and `database.set.unknown` now use the current selection if one wasn't specified 
 * tweaked `database.get.switch` to try "harder" when locating a switch for the given address [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database-get-switch)]
@@ -34,7 +34,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * added a matcher (`unmangled=`) for querying things via the unmangled symbol name [[help](https://arizvisa.github.io/ida-minsc/matching.html)]
 * the address namespace now uses the current selection when one isn't specified
 
-### module: [function](https://arizvisa.github.io/ida-minsc/modules/function.html)
+## module: [function](https://arizvisa.github.io/ida-minsc/modules/function.html)
 * fixed `blocks.graph` so that it supports zero-sized basic-blocks when determining nodes and edges [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function-blocks)]
 * `blocks.iterate` now updates the navigation band when iterating and warns when a yielded block is outside the function
 * added cases to both `chunk.top` and `chunk.bottom` to allow modifying a chunk's bounds [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function-chunk)]
@@ -48,20 +48,20 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * the `function.type` namespace has complete support for reading most parameter location types (register, location, scatter)
 * tweaked the documentation or the `function.type` namespace in an attempt to make clear that it can be used on anything that has a prototype
 
-### module: [structure](https://arizvisa.github.io/ida-minsc/modules/structure.html)
+## module: [structure](https://arizvisa.github.io/ida-minsc/modules/structure.html)
 * improved support for serialization/deserialization of unions (better error messages when attempting to deserialize a duplicate union)
 * the (ancient) implementations of `structure.members` and `structure.fragment` now export their information as tags instead of just name and type [[help](https://arizvisa.github.io/ida-minsc/modules/structure.html#structure-fragment)]
 * added a new "ordinal" property to a structure which can be used to locate its "local type" (instead of having to use `structure_t.typeinfo`)
 * added explicit functions to the `structure` module for distinguishing unions and modified anything that gets emitted to display whether the structure is a structure or a union
 
-### module: [custom](https://arizvisa.github.io/ida-minsc/modules.html#custom-modules) and [misc](https://arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules)
+## module: [custom](https://arizvisa.github.io/ida-minsc/modules.html#custom-modules) and [misc](https://arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules)
 * the `custom.windbg` module (undocumented) had some minor tweaks to better control the way breakpoints are written
 * added some additional tools for better scraping things out of Qt widgets to the `ui` module [[help](https://arizvisa.github.io/ida-minsc/modules/misc-ui.html)]
 * added the `ui.message` namespace for displaying modal dialog boxes [[help](https://arizvisa.github.io/ida-minsc/modules/misc-ui.html#ui-message)]
 * tweaked the `ui.current.symbol` function to return both an identifier and a `register_t` [[help](https://arizvisa.github.io/ida-minsc/modules/misc-ui.html#ui-current)]
 * the `custom.tags` module was modified to use structure and members tags for each used frame when importing or exporting a database [[help](https://arizvisa.github.io/ida-minsc/modules/custom-tags.html)]
 
-## Jan 16, 2022 — [406e1114c0c5d92f0d2c3dff7aaac451d4996825](../commits/406e1114c0c5d92f0d2c3dff7aaac451d4996825)
+# Jan 16, 2022 — [406e1114c0c5d92f0d2c3dff7aaac451d4996825](../commits/406e1114c0c5d92f0d2c3dff7aaac451d4996825)
 * tag queries `database.select` [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database.select)], `database.selectcontents` [[help](https://arizvisa.github.io/ida-minsc/modules/database.html#database.selectcontents)], `func.select` [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function.select)] are sorted before iterating allowing for predictability via the navigation band arrow
 * implicit tags are __guaranteed__ to be indexed on-demand and can be disabled if desired
 * the hook management classes (`ui.hooks.idb`, `ui.hooks.idp`, `ui.hooks.ui`) have been refactored so that they can be treated like a list where its items are sorted by priority
