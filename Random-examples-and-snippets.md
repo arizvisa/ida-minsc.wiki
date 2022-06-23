@@ -170,32 +170,4 @@ class lvars(object):
     @classmethod
     def refs(cls, lv):
         raise NotImplementedError('python/examples/hexrays/vds12.py')
-
-def hxhint(vu):
-    cfunc, citem, mba, cpos = (getattr(vu, item) for item in ['cfunc', 'item', 'mba', 'cpos'])
-
-    # figure out the operand instead of using this symbol name
-    symbol = ui.current.symbol()
-
-    if citem.citype in {idaapi.VDI_EXPR, idaapi.VDI_TAIL}:
-        ea = find_addr(vu)
-        meta = db.tag(ea)
-        print(db.disasm(ea), meta)
-        result = ea, meta
-    elif citem.citype in {idaapi.VDI_LVAR}:
-        lv = citem.l
-        lvar = lvars.vdloc(vu.cfunc, lv)
-        meta = lvar.tag() if hasattr(lvar, 'tag') else {}
-        print(lvar, meta)
-        result = lvar, meta
-    elif citem.citype in {idaapi.VDI_FUNC}:
-        f = citem.f
-        ea = f.entry_ea
-        meta = func.tag(ea)
-        print(func.name(ea), func.tags(ea), meta)
-        result = ea, meta
-    else:
-        raise NotImplementedError(citem.citype)
-    global _
-    _ = result
 ```
