@@ -5,13 +5,19 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 ***
 ## June 6, 2022 — [87c34c55c4581f5b211104a8db957d7bf0cd42af](../commits/87c34c55c4581f5b211104a8db957d7bf0cd42af)
 
-* Adds proper support for the type libraries via `database.types` as well as some improvements to `function.type` (inputs and outputs to a function)
-
-* Refactors `instruction.op_structure` (structure offsets) into both the `instruction.op_structure` and `instruction.op_structurepath`
+* refactored `instruction.op_structure` (structure offsets) into both `instruction.op_structure` and `instruction.op_structurepath`
   A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath` is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
 
+* introduced the `database.types` namespace with support for matching, serialization and deserialization, and alternate type libraries
+  (these are non-indexed. so if you have 6-million types that you want to display at the same time.. you better hold on)
+
+* added a number of aliases to anything that uses types within the `function` module so that gathering the inputs and outputs to a function is more straightforward.
+
+* added support for querying tags (non-indexed) to the `structure` module which can be used via `structure.select` and for selecting members from an instance of a structure via `instance(structure_t).select`
+  (the implicit tags on a structure or a member are the same as address tags in that they only track changes that the user has made)
+
+* added the `location_t` (tuple) for doing arithmetic with a location and updated the cases for any functions that can use it
 * fixed issue [#156](../issues/156) which corrects the way pointer types are applied by pythonic types (also updating the refinfo)
-* added the `location_t` (tuple) for doing arithmetic with a location
 * added the `priorityhxevent` class for receiving notifications from hex-rays (internal, and not instantiated automatically)
 * added this page to the wiki ([changelog](../Changelog))
 * added random snippets page to the wiki ([snippets](../Random-examples-and-snippets))
@@ -23,7 +29,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * split up the `op_structure` logic into `op_struc` and `op_strucpath`. one for referring to a structure, the other for a path that's relative to a member (`op_struc` is the number on the left in the operand, `op_strpath` is the number on the right)
 
 ### module: [database](arizvisa.github.io/ida-minsc/modules/database.html)
-* introduced the `database.types` namespace for interacting with "local types" (serialization/deserialization) and fully supports matchers, serialization, deserialization, and alternate type libraries (however, it is non-indexed. so if you have 6million types that you want to display at the same time, you better hold on)
+* added a variety of to the `database.types` namespace for querying and serialization/deserialization of types within a type library
 * `set.array`, `get.array`, and `set.unknown` now uses the current selection if one wasn't specified
 * tweaked `get.switch` to try "harder" when locating a switch for the given address
 * modified one of the cases of `get.structure` to enforce more strict typing (when casting)
@@ -45,12 +51,38 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 
 ### module: [structure](arizvisa.github.io/ida-minsc/modules/structure.html)
 * improved support for serialization/deserialization of unions (better error messages when attempting to deserialize a duplicate union)
-* added proper tags support (non-indexed) which includes the global `structure.select` and structure-specific `mystruc.select`
-* (the implicit tags that are returned for these are similar to the rest in that they only track what the user has modified)
 * the (ancient) implementations of `structure.members` and `structure.fragment` now export their information as tags instead of just name and type
+* added a new "ordinal" property to a structure which can be used to locate its "local type" (instead of having to use `structure_t.typeinfo`)
+* added explicit functions to the `structure` module for distinguishing unions and modified anything that gets emitted to display whether the structure is a structure or a union
 
-### module: [custom](arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules) and [misc]()
+### module: [custom](arizvisa.github.io/ida-minsc/modules.html#custom-modules) and [misc](arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules)
 * the `custom.windbg` module had some minor tweaks to better control the way breakpoints are written
 * added some additional tools for better scraping things out of Qt widgets to the `ui` module
 * added the `ui.message` namespace for displaying modal dialog boxes
 * tweaked the `ui.current.symbol` function to return both an identifier and a `register_t`
+* the `custom.tags` module was modified to use structure and members tags for each used frame when importing or exporting a database
+
+## Feb 22, 2022 
+* tag queries (`database.select`, `database.selectcontents`, `func.select`) are sorted before iterating allowing for predictability via the navigation band arrow
+* implicit tags are __guaranteed__ to be indexed on-demand and can be disabled if desired
+* the hook management classes (`ui.hooks.idb`, `ui.hooks.idp`, `ui.hooks.ui`) have been refactored so that they can be treated like a list where its items are sorted by priority
+* the core tuple-based type, `reftype_t` is now hashable so that it can be used as keys for a dictionary or stored in a set.
+* the "allsegs_moved" hook has been deprecated as a result of changes in IDA 7.7 (IDA dispatches the hook at a different time than before)
+* improvements to the tag index and contents cache resulting in it being more consistent during a rebase
+* fixed a bug in the integer decoder used by the tag system when decoding signed integers
+* fixed issue [#152](../issue/152) which was related to a race condition that caused a crash in IDA on windows
+* fixed issue [#154](../issue/154) which allows the referrers of a function chunk to be accessed consistently in multiple versions of IDA
+
+## module: [database](arizvisa.github.io/ida-minsc/modules/database.html)
+* added support for the `tinfo_t` and `struc_t` to the parameters for `database.set.structure`
+* added a couple more navigators to the `database.address` namespace for navigating based on tags, blocks, or functions
+  this namespace currently includes navigators for labels, comments, instructions (types, mnemonics, readable and writable operands), stack points and stack delta, references, and the type of an address
+* modified the `database.search` namespace to use the new pattern api when searching or iterating through results
+  this allows you to use binary pattern format with masks (i.e. "`4? ?? ??`") instead of just `bytes` types when searching.
+
+## module: [function](arizvisa.github.io/ida-minsc/modules/function.html)
+* fixed the `function.chunk.owners` implementation so that its compatible with all supported versions of IDA
+
+## module: [custom](arizvisa.github.io/ida-minsc/modules.html#custom-modules) and [misc](arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules)
+* the majority of the gui widgets are now accessible and scriptable from the `ui` module
+* added the `custom.tagfix.verify` function and related functionality for verifying the consistency of the tag cache
