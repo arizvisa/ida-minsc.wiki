@@ -174,7 +174,7 @@ class lvars(object):
 
 # Stupid windbg breakpoint generator for all the functions you've touched
 ```
-masmformat = lambda item: "@{:s}".format(item.name) if isinstance(item, register_t) else "@rsp+4+{:#x}".format(item.offset)
+masmformat = lambda item: "@{:s}".format(item.name) if isinstance(item, register_t) else "@rsp+8+{:#x}".format(item.offset)
 for ea, tags in db.select('__typeinfo__'):
     if not func.within(ea): continue
 
