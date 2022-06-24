@@ -183,12 +183,12 @@ for ea, tags in db.select('__typeinfo__'):
 
     params = [ "({:s}) & {:#x}".format(masmformat(item), pow(2, 8 * size) - 1) for item, size in zip(locs, sizes)]
     formats = [ "%0{:d}x".format(2 * size) for size in sizes ]
-    bpstr = ".printf \"{:s} -> {:s}({:s})\\n\"{:s}; g".format(tags['__typeinfo__'], func.name(ea), ', '.join(formats), ", {:s}".format(', '.join(params)) if params else '')
+    bpstr = ".printf \"{:s} -> {:s}({:s})\\n\"{:s}; gc".format(tags['__typeinfo__'], func.name(ea), ', '.join(formats), ", {:s}".format(', '.join(params)) if params else '')
     db.tag(ea, 'func.entry.breakpoint', bpstr)
 
     result = func.type.result(ea)
     loc = func.type.result.location(ea)
-    bpstr = ".printf \"{:s} -> returned{:s}\\n\"{:s};g".format(tags['__typeinfo__'], ' %p' if loc else '', ",@{:s}".format(loc.name) if isinstance(loc, register_t) else '')
+    bpstr = ".printf \"{:s} -> returned{:s}\\n\"{:s};gc".format(tags['__typeinfo__'], ' %p' if loc else '', ",@{:s}".format(loc.name) if isinstance(loc, register_t) else '')
     for ea in func.bottom(ea):
         db.tag(ea, 'func.exit.breakpoint', bpstr)
     continue
