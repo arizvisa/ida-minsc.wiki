@@ -1,7 +1,7 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
-# June 23, 2022 — [3773f198d76b10d1a73c7cdcc8f6ac6611acae00](../commits/3773f198d76b10d1a73c7cdcc8f6ac6611acae00)
+# June 24, 2022 — [109489639782a4877ee2eb3dd21251b0c16908a5](../commits/109489639782a4877ee2eb3dd21251b0c16908a5)
 
 * refactored `instruction.op_structure` (structure offsets) into both `instruction.op_structure` [[help](https://arizvisa.github.io/ida-minsc/modules/structure.html#structure.members_t.select)] and `instruction.op_structurepath` [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_structurepath)] 
   A structure path lets you adjust a delta when applying it to an offset so that you can reference a particular member. So `ins.op_strucpath` is used for telling IDA the exact member that the operand is relative to and `ins.op_struc` is when you want IDA to figure out itself what member it should reference.
@@ -48,8 +48,8 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * fixed the documentation in the `function.type` namespace so that it's more clear that it can be used on anything that has a type applied to it
 * added some more aliases to the `function.xref` namespace for grabbing refs to parameters [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function-xref)]
 * moved the logic from `frame.regs` into the `function.type` namespace to consolidate prototype stuff in the same place [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function-type)]
-* the `function.type` namespace has complete support for reading/writing/renaming all function parameter attributes and result types
-* the `function.type` namespace has complete support for reading most parameter location types (register, location, scatter)
+* the `function.type` namespace has proper support for reading/writing/renaming most function parameter attributes and result types
+* the `function.type` namespace has proper support for reading most parameter and result location types (register, location, scatter)
 * tweaked the documentation or the `function.type` namespace in an attempt to make clear that it can be used on anything that has a prototype
 
 ## module: [structure](https://arizvisa.github.io/ida-minsc/modules/structure.html)
@@ -84,7 +84,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
   this allows you to use binary pattern format with masks (i.e. "`4? ?? ??`") instead of just `bytes` types when searching.
 
 ## module: [function](https://arizvisa.github.io/ida-minsc/modules/function.html)
-* fixed the `function.chunk.owners` implementation so that its compatible with all supported versions of IDA [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function-chunk)]
+* fixed the `function.chunk.owners` implementation so that its compatible with all supported versions of IDA [[help](https://arizvisa.github.io/ida-minsc/modules/function.html#function-chunk)
 
 ## module: [custom](https://arizvisa.github.io/ida-minsc/modules.html#custom-modules) and [misc](https://arizvisa.github.io/ida-minsc/modules.html#miscellaneous-modules)
 * the majority of the gui widgets are now accessible and scriptable from the `ui` module [[help](https://arizvisa.github.io/ida-minsc/modules/misc-ui.html)]
