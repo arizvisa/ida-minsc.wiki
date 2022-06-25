@@ -1,6 +1,9 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
+# June 25, 2022 - [0459cd4e8bea4590de349d4112459152d678571e](../commits/0459cd4e8bea4590de349d4112459152d678571e)
+* plugin loader was refactored, installation process is still being tested...but you can likely just put plugins/minsc.py in your IDA plugins directory to install it.
+
 # June 24, 2022 — [ae461183464aeeb7ff25dbb8d0f9cfdd730bd243](../commits/ae461183464aeeb7ff25dbb8d0f9cfdd730bd243)
 
 * refactored `instruction.op_structure` (structure offsets) into both `instruction.op_structure` [[help](https://arizvisa.github.io/ida-minsc/modules/structure.html#structure.members_t.select)] and `instruction.op_structurepath` [[help](https://arizvisa.github.io/ida-minsc/modules/instruction.html#instruction.op_structurepath)] 
