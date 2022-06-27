@@ -172,7 +172,7 @@ class lvars(object):
         raise NotImplementedError('python/examples/hexrays/vds12.py')
 ```
 
-# Stupid windbg breakpoint generator for all the functions you've touched
+# (Dumb) windbg breakpoint generator for all the functions you've touched
 ```
 masmformat = lambda item: "@{:s}".format(item.name) if isinstance(item, register_t) else "@rsp+8+{:#x}".format(item.offset)
 for ea, tags in db.select('__typeinfo__'):
