@@ -242,7 +242,7 @@ a = [st for st in struc.iterate()]
 pickle.dumps(a)
 ```
 
-types are natively serializable so its not too big a deal, but and you can just select them with
+types are natively serializable so its not too big a deal, but if you don't want to generate a .h file you can just select them with
 ```
 a = [(ti, name) for index, name, ti in db.types.iterate('_*')]
 b = [(name, ti.serialize()) for ti in a]
@@ -250,7 +250,6 @@ with open('blah', 'wb') as outfile: pickle.dump(b, outfile)
 ```
 
 then load them into another db.
-
 ```
 with open('blah', 'rb') as infile: b = pickle.load(infile)
 ordinal = db.types.count()
