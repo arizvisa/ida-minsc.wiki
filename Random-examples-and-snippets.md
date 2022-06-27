@@ -164,7 +164,7 @@ class lvars(object):
             fr = func.frame(lv.defea)
             delta = state.get_stkoff_delta()
             realoffset = loc.stkoff() - delta
-            return fr.members.by_realoffset(realoffset)
+            return fr.members.by_realoffset(realoffset) if 0 <= realoffset < fr.size else location_t(realoffset, vtype.get_size())
         raise NotImplementedError(atype)
 
     @classmethod
