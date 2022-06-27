@@ -201,3 +201,61 @@ for f, tags in db.selectcontents(Or=['func.entry.breakpoint', 'func.exit.breakpo
         for k, v in tags.items():
             print("bp {:s}+{:#x} \"{:s}\"".format(db.module(), db.offset(ea), custom.windbg.escape(v, 1)))
 ```
+
+
+# the same as custom.tags.export()
+```
+savegame = {}
+for ea, content in db.select():           # db.select queries the index which contains only "your" notations
+    savegame[ea] = content
+
+savegame2 = {}
+for funcea in db.functions():             # use db.selectcontents(), if you only want functions you've touched
+    f = {}
+    for ea, content in func.select(ea):   # use func.iterate() if you just want __everything__
+        f[ea] = content
+    fr = {}
+    for m, content in func.frame(ea).select():    # for just __all__ the members, just use func.frame(ea) w/o the .select()
+        fr[m.offset] = content
+    savegame2[funcea] = f, fr
+```
+
+# serializing and deserializing all your types in the database.
+need to save a structure? just pickle it.
+```
+import pickle
+st = struc.search('_IO_STACK*')
+with open(db.config.path('somefilerelativetodatabase'), 'wb') as outfile:
+    pickle.dump(st, outfile)
+```
+
+import it into another database with:
+```
+import pickle
+with open('/path/to/somefilerelativetodatabase', 'rb') as infile:
+    st = pickle.load(infile)
+```
+
+or do all of them.
+```
+a = [st for st in struc.iterate()]
+pickle.dumps(a)
+```
+
+types are natively serializable so its not too big a deal, but and you can just select them with
+```
+a = [(ti, name) for index, name, ti in db.types.iterate('_*')]
+b = [(name, ti.serialize()) for ti in a]
+with open('blah', 'wb') as outfile: pickle.dump(b, outfile)
+```
+
+then load them into another db.
+
+```
+with open('blah', 'rb') as infile: b = pickle.load(infile)
+ordinal = db.types.count()
+for name, serialized in b:
+    ti = db.types.get(serialized)
+    db.types.set(ordinal, name, ti)
+    ordinal += 1
+```
