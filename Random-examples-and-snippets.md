@@ -218,6 +218,11 @@ for funcea in db.functions():             # use db.selectcontents(), if you only
     for m, content in func.frame(ea).select():    # for just __all__ the members, just use func.frame(ea) w/o the .select()
         fr[m.offset] = content
     savegame2[funcea] = f, fr
+
+# send them all to another process
+import pickle
+mysavegame = pickle.dumps((savegame, savegame2))
+socket.send(mysavegame)
 ```
 
 # serializing and deserializing all your types in the database.
