@@ -14,7 +14,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
      To test them out, use database.functions.list(decompiled=True, library=False) or database.types.list(typedef=False, structure=True)
 
     * database.functions:
-        (boolean) typed, decompiled, frame, problems, library, exceptions
+        (boolean) typed, decompiled, frame, problems, library, exceptions,
         (boolean, string, set) tagged
 
     * database.names:
@@ -22,11 +22,11 @@ The following is a log containing (semi-)official updates. Updates don't happen 
         (boolean, string, set) tagged
 
     * database.exports:
-        (boolean) function, typed
+        (boolean) function, typed,
         (boolean, string, set) tagged
 
     * database.imports:
-        (boolean) typed
+        (boolean) typed,
         (boolean, string, set) tagged
 
     * database.types:
