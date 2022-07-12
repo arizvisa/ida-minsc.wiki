@@ -2,17 +2,17 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 
 ***
 # July 12, 2022 - [d5bce4426adc97e61a763341260015918585d42a](../commits/d5bce4426adc97e61a763341260015918585d42a)
-* Mostly documentation updates. This involved completely updating the installation page to include the installation methodology using the loader rewrite, more clarifications on the tagging page with regards to implicit tags and how they get indexed, and added another section to its examples with regards to using structure/member tags
+* Mostly documentation updates. This involved completely updating the installation page to include the installation methodology using the loader rewrite, more clarifications on the tagging page with regards to implicit tags and how they get indexed, and added another section to its examples with regards to using structure/member tags. Greets, etc.
 * Fixed a race condition(?) during type serialization which would occur when deserializing the type information for a member before IDA has loaded it into its local types
-* Added explicit functions to the database module for dealing with mangled and unmangled names in case you want one and not the other
-* Fixed an issue in function.frame.args.iterate which would result in not all argument locations being returned if a function doesn't have a prototype applied to it
-* Some of the things in the function.type namespace was using the current function instead of the current address, so they would end up having a different effect when used on an import
-* The function.name and function.tag functions will now handle name mangling properly using `idaapi.get_mangled_name_type` api if it's available (only on 7.7)
-* Added new properties to the function.type namespace (function.type.has_problem and function.type.is_decompiled)
-* Added the ability to list certain attributes as flags to the database.names, database.exports (database.entries), database.imports, database.functions, and database.types namespaces
-* Added a bunch of matchers to each of the namespaces such as "tagged", "problems", "typed", "frame". The database.types namespace has a bunch more also so that you can query structures, arrays, enums, pointers, unions, typedefs, etc. without needing to use a chooser
-* Some fixes were made so that the plugin and its indexing still works if you prefer to use IDA's debugger instead of windbg
-* Some of the symbolic types (such as register_t) can be evaluated (concretized? lol) if the debugger can resolve them
+* Added explicit functions to the database module for dealing with mangled and unmangled names in case you want one and not the other (`database.mangled`, `database.unmangled`, with aliases as demangled in case you mix them up like I do)
+* Fixed an issue in `function.frame.args.iterate` which would result in not all argument locations being returned if a function doesn't have a prototype applied to it (this corrects all prototype-related things in `function.type` and `function.frame`)
+* Some of the things in the `function.type` namespace was using the current function instead of the current address, so they would end up having a different effect when used on an import address
+* The `function.name` and `function.tag` functions will now handle name mangling properly using `idaapi.get_mangled_name_type` api if it's available (only on 7.7)
+* Added new properties to the `function.type` namespace (`function.type.has_problem`, `function.type.is_decompiled`, etc.)
+* Added the ability to list certain attributes as flags to the `database.names`, `database.exports` (`database.entries`), `database.imports`, `database.functions`, and `database.types` namespaces
+* Added a bunch of matchers to each of the namespaces such as "tagged", "problems", "typed", "frame". The `database.types` namespace has a bunch more so that you can query structures, arrays, enums, pointers, unions, typedefs, etc. without needing to use a chooser
+* Some fixes were made so that the plugin and its indexing still works if you prefer to use IDA's debugger instead of a real debugger
+* Some of the symbolic types (such as `register_t`) can be evaluated (concretized? lol) if the debugger can resolve them
 
 # June 25, 2022 - [0459cd4e8bea4590de349d4112459152d678571e](../commits/0459cd4e8bea4590de349d4112459152d678571e)
 * plugin loader was refactored, installation process is still being tested...but you can likely just put plugins/minsc.py in your IDA plugins directory to install it.
