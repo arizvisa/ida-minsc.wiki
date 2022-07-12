@@ -11,6 +11,27 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 * Added new properties to the `function.type` namespace (`function.type.has_problem`, `function.type.is_decompiled`, etc.)
 * Added the ability to list certain attributes as flags to the `database.names`, `database.exports` (`database.entries`), `database.imports`, `database.functions`, and `database.types` namespaces
 * Added a bunch of matchers to each of the namespaces such as "tagged", "problems", "typed", "frame". The `database.types` namespace has a bunch more so that you can query structures, arrays, enums, pointers, unions, typedefs, etc. without needing to use a chooser
+     To test them out, use database.functions.list(decompiled=True, library=False) or database.types.list(typedef=False, structure=True)
+
+    * database.functions:
+        (boolean) typed, decompiled, frame, problems, library, exceptions
+        (boolean, string, set) tagged
+
+    * database.names:
+        (boolean) function, imports, typed
+        (boolean, string, set) tagged
+
+    * database.exports:
+        (boolean) function, typed
+        (boolean, string, set) tagged
+
+    * database.imports:
+        (boolean) typed
+        (boolean, string, set) tagged
+
+    * database.types:
+        (boolean) typeref/typedef, integer, pointer, function, float, array, structure, union, enumeration
+
 * Some fixes were made so that the plugin and its indexing still works if you prefer to use IDA's debugger instead of a real debugger
 * Some of the symbolic types (such as `register_t`) can be evaluated (concretized? lol) if the debugger can resolve them
 
