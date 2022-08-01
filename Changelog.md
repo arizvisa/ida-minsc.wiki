@@ -10,6 +10,7 @@ This is the last release before incorporating fixes as a result of IDA 8.0 which
 * Improvements to type management and serialization/deserialization.
 * Tags do a better job of auto-correcting the types that are generated and that are applied.
 * Symbol mangling support is a little bit better in the versions of IDA that support it.
+* Fixed the byte-backed types from `ctypes` not being rendered in the console correctly.
 
 ## `ui`
 * Fixed an issue in `ui.notepad` that resulted in it occasionally not finding its window (in the turbo vision interface).
