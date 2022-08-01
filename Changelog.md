@@ -1,7 +1,7 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
-# Auguest 1, 2022 [b14eb5accbc409d0a3fd98f8504787b7a4c34ac3](../commits/b14eb5accbc409d0a3fd98f8504787b7a4c34ac3)
+# August 1, 2022 [b14eb5accbc409d0a3fd98f8504787b7a4c34ac3](../commits/b14eb5accbc409d0a3fd98f8504787b7a4c34ac3)
 This is the last release before incorporating fixes as a result of IDA 8.0 which was released this past weekend (https://www.hex-rays.com/products/ida/news/8_0/). During 7.7 some of the features related to hooking were broken. So because of my pessimism, I expect this to happen during 8.0. If you notice any issues related to this in 8.0 and don't use the tag index, open up an issue at https://github.com/arizvisa/ida-minsc/issues/new and I can try come up with a workaround.
 
 ## General
