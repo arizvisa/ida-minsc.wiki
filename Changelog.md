@@ -1,6 +1,47 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
+# Auguest 1, 2022 [b6baf0e8900a99ef53172b91a48b80475302e407](../commits/b6baf0e8900a99ef53172b91a48b80475302e407)
+This is the last release before incorporating fixes as a result of IDA 8.0 which was released this past weekend (https://www.hex-rays.com/products/ida/news/8_0/). During 7.7 some of the features related to hooking were broken. So because of my pessimism, I expect this to happen during 8.0. If you notice any issues related to this in 8.0 and don't use the tag index, open up an issue at https://github.com/arizvisa/ida-minsc/issues/new and I can try come up with a workaround.
+
+## General
+* Ensured that all namespace functions return lists, where `$namespace.iterate` returns an iterator. (i.e. `function.chunks` is a list, `function.chunks.iterate` iterates through them).
+* Added some useful methods to the `bounds_t` tuple so that you can treat it like an interval (as well as a tuple).
+* Improvements to type management and serialization/deserialization.
+* Tags do a better job of auto-correcting the types that are generated and that are applied.
+* Symbol mangling support is a little bit better in the versions of IDA that support it.
+
+## `ui`
+* Fixed an issue in `ui.notepad` that resulted in it occasionally not finding its window (in the turbo vision interface).
+* Refactored the `ui.application`, `ui.window`, and `ui.windows` namespaces so they make more sense when trying to locate a UI widget.
+
+## `database` (`db`)
+* Added missing support for decoding pointer types to the `database.get.structure` function.
+* Fixed some regressions in the `tag` functions related to name mangling of imports/exports (both `database.tag` and `function.tag`).
+* Added a flag to switch between disassembler-guessed and user-guessed types (`database.type` and `function.type`)
+* Fixed some issues with `database.set.alignment` for versions of IDA prior to 7.6.
+* Both `database.set.string` and `database.get.string` use the default string type as set in the database (also supports matching against a tuple)
+* Added the `database.type_is_exception` and a number of cases for detecting if a basic-block is part of an exception and distinguishing which part
+* Added the `database.types.declare` function and its alias `database.types.parse` for loading types into a library.
+* Fixed some regressions with regards to `database.read` that had an effect on `function.block.read` and related.
+
+## `function` (`func` or `fn`)
+* The `function.blocks` and `function.block` namespaces now split across calls by default instead of honoring the flowchart (supports older IDA versions, so no more networkx unless you're composing graphs).
+* Corrected the semantics of `function.chunk.at` and `function.chunks.at` so that it's similar to `function.blocks.at` and related.
+* Added the `function.blocks.traverse` coroutine and its users `function.blocks.walk` and `function.blocks.moonwalk`.
+* Added another case to the `function.type.arguments` function to allow completely overwriting all of the types in a prototype.
+* Added a similar case to the `function.type.arguments.names` function to modify all of the argument names in one shot.
+
+## `structure` (`struc`)
+* Added support for packed naming-schemes to some of the functions in the `structure` module that were missing them
+* The `structure.member_t.type` property can now be used with `idaapi.tinfo_t` to assign the type destructively (overwriting overlapping fields. to avoid overwriting, use the regular `member_t.typeinfo` for them)
+* Added the ability to specify a negative size to the `structure.members_t.remove` function to remove previous elements.
+
+## `instruction` (`ins`)
+* Fixed a regression in the `ins.op_structurepath` and `ins.op_structure` functions that resulted in them not returning a correct structure path for a reference.
+* Added some missing flag registers to the `ins.reg` namespace for the Intel architecture.
+
+***
 # July 12, 2022 - [d5bce4426adc97e61a763341260015918585d42a](../commits/d5bce4426adc97e61a763341260015918585d42a)
 * Mostly documentation updates. This involved completely updating the installation page to include the installation methodology using the loader rewrite, more clarifications on the tagging page with regards to implicit tags and how they get indexed, and added another section to its examples with regards to using structure/member tags. Greets, etc.
 * Fixed a race condition(?) during type serialization which would occur when deserializing the type information for a member before IDA has loaded it into its local types
