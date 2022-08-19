@@ -9,6 +9,7 @@ This release fixes things in order to properly support Python 3.10 and IDA 8.0. 
 * Some guards were added to symbol demangling. For some reason `idaapi.demangle_name` can still return None for a mangled symbol that is not equal to `MANGLED_UNKNOWN`. In this case, it falls back to what the original name was. This just affects tags and types which use the name when rendering.
 * All places where you can search for a name can now take packed names. Packed names are just tuples of arbitrary types which get rendered to a string. They're useful when you know you want an integer to be part of a name w/o having to render (i.e. `db.name('whatever', db.offset())`. These have already existed as just variable-arg functions, so you shouldn't notice anything other than being able to search for them.
 * All namespace functions now return a list by default instead of occasionally returning an iterator. So things like `database.address()` will always return the list of addresses you have selected, and `function.blocks` will return the list of basic-blocks for whatever. If you want to iterate, look for a `.iterate()` function (`database.iterate`, `function.blocks.iterate`, etc.)
+* Added supports for lists and bytearrays to the `hex` function. Also added aliases as `p`, `pp`, `pf` for quick printing if the repl isn't enough. Apparently `builtins._` wasn't properly assigning the previous evaluation which is now fixed.
 
 ## `database` (`db`)
 * Added the `database.types.has` function so that you can quickly check if a type exists in a type library by name or ordinal.
