@@ -2,7 +2,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 
 ***
 # August 19, 2022 [f41c292d4a854952ece2ca270bc84c00b5403695](../commits/f41c292d4a854952ece2ca270bc84c00b5403695)
-This release fixes things in order to properly support Python 3.10 and IDA 8.0. Some minor additions with descriptions on what they affect:
+This release fixes things in order to properly support Python 2.x - 3.10 and IDA 6.8 - 8.0. Some minor additions with descriptions on what they affect:
 
 ## General
 * Support for all of the string types are now exposed via pythonic-types. They're extensions on top of `str` as `(str, width, length)` where "width" represents the character width to use and "length" is the length-prefix. I still think it's better to use a variable-length'd structure for these but whatever.
