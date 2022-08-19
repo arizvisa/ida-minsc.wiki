@@ -21,7 +21,7 @@ This release fixes things in order to properly support Python 3.10 and IDA 8.0. 
 * Renamed `function.arg{,s}.location` to `function.arg{,s}.storage`. I think of locations as an address, but these functions returned whatever the argument was being stored in.
 
 ## `ui`
-* Apparently the `ui.strings` namespace was returning the string index instead of the address.
+* The `ui.strings` namespace was returning the string index, address, and string. Now it just returns the address and string.
 * Some of the windows were not being opened and closed properly in the TV interface.
 
 ***
