@@ -2,10 +2,10 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 
 ***
 # August 19, 2022 [f41c292d4a854952ece2ca270bc84c00b5403695](../commits/f41c292d4a854952ece2ca270bc84c00b5403695)
-This release fixes things in order to properly support Python 2.x - 3.10 and IDA 6.8 - 8.0. Some minor additions with descriptions on what they affect:
+This release fixes things in order to properly support Python 2.x - 3.10 and IDA 6.8 - IDA 8.0. Some minor additions with descriptions on what they affect:
 
 ## General
-* Support for all of the string types are now exposed via pythonic-types. They're extensions on top of `str` as `(str, width, length)` where "width" represents the character width to use and "length" is the length-prefix. I still think it's better to use a variable-length'd structure for these but whatever.
+* Support for all of the string types are now exposed via pythonic-types. They're extensions on top of `str` as `(str, width, length)` where "width" represents the character width to use and "length" is the length-prefix. If you don't care about the length-prefix, just use `(str, width)` and it'll assume you mean that it's null-terminated. I still think it's better to use a variable-length'd structure for these but whatever.
 * Some guards were added to symbol demangling. For some reason `idaapi.demangle_name` can still return None for a mangled symbol that is not equal to `MANGLED_UNKNOWN`. In this case, it falls back to what the original name was. This just affects tags and types which use the name when rendering.
 * All places where you can search for a name can now take packed names. Packed names are just tuples of arbitrary types which get rendered to a string. They're useful when you know you want an integer to be part of a name and don't want to explicitly render/format it (i.e. `db.name('whatever', db.offset())`. These have already existed as just variable-arg functions, so you shouldn't notice anything other than being able to use them in searches and listings.
 * All namespace functions now return a list by default instead of "occasionally" returning an iterator. So things like `database.address()` will always return the list of addresses you have selected, and `function.blocks` will return the list of basic-blocks for whatever. If you want to iterate, look for a `.iterate()` function (`database.iterate`, `function.blocks.iterate`, etc.)
