@@ -19,6 +19,7 @@ This release fixes things in order to properly support Python 3.10 and IDA 8.0. 
 * Added the `function.block.tag` and `function.blocks.select` functions. These aren't doing anything different than a regular contents tag, but if you're working within the context of basic-blocks and need to tag or select things in a bunch of functions, it's pretty handy.
 * Fixed the aliases for `function.arg` and `function.args`. Apparently these were referencing the implementations in `function.frame` instead of `function.type`. (Both still do the same thing, but only one location is the right way to think about it.)
 * Renamed `function.arg{,s}.location` to `function.arg{,s}.storage`. I think of locations as an address, but these functions returned whatever the argument was being stored in.
+* The `function.blocks` namespace now splits all basic-blocks across calls in __all__ versions of IDA by default and w/o networkx (networkx is still better for paths than `function.blocks.traverse` though). So you don't need to use `function.graph` if you're only composing CFGs.
 
 ## `ui`
 * The `ui.strings` namespace was returning the string index, address, and string. Now it just returns the address and string.
