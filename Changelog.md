@@ -2,19 +2,19 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 
 ***
 # August 19, 2022 [f41c292d4a854952ece2ca270bc84c00b5403695](../commits/f41c292d4a854952ece2ca270bc84c00b5403695)
-This release fixes things in order to properly support Python 3.10 and IDA 8.0. Some minor additions are included.
+This release fixes things in order to properly support Python 3.10 and IDA 8.0. Some minor additions with descriptions on what they affect:
 
 ## General
 * Support for all of the string types are now exposed via pythonic-types. They're extensions on top of `str` as `(str, width, length)` where "width" represents the character width to use and "length" is the length-prefix. I still think it's better to use a variable-length'd structure for these but whatever.
 * Some guards were added to symbol demangling. For some reason `idaapi.demangle_name` can still return None for a mangled symbol that is not equal to `MANGLED_UNKNOWN`. In this case, it falls back to what the original name was. This just affects tags and types which use the name when rendering.
-* All places where you can search for a name can now take packed names. Packed names are just tuples of arbitrary types which get rendered to a string. They're useful when you know you want an integer to be part of a name w/o having to render (i.e. `db.name('whatever', db.offset())`. These have already existed as just variable-arg functions, so you shouldn't notice anything other than being able to search for them.
-* All namespace functions now return a list by default instead of occasionally returning an iterator. So things like `database.address()` will always return the list of addresses you have selected, and `function.blocks` will return the list of basic-blocks for whatever. If you want to iterate, look for a `.iterate()` function (`database.iterate`, `function.blocks.iterate`, etc.)
-* Added supports for lists and bytearrays to the `hex` function. Also added aliases as `p`, `pp`, `pf` for quick printing if the repl isn't enough. Apparently `builtins._` wasn't properly assigning the previous evaluation which is now fixed.
+* All places where you can search for a name can now take packed names. Packed names are just tuples of arbitrary types which get rendered to a string. They're useful when you know you want an integer to be part of a name and don't want to explicitly render/format it (i.e. `db.name('whatever', db.offset())`. These have already existed as just variable-arg functions, so you shouldn't notice anything other than being able to use them in searches and listings.
+* All namespace functions now return a list by default instead of "occasionally" returning an iterator. So things like `database.address()` will always return the list of addresses you have selected, and `function.blocks` will return the list of basic-blocks for whatever. If you want to iterate, look for a `.iterate()` function (`database.iterate`, `function.blocks.iterate`, etc.)
+* Added support for lists and bytearrays to the `hex` function. Also added aliases as `p`, `pp`, `pf` for quick printing if the repl isn't enough. Apparently `builtins._` wasn't properly assigning the previous evaluation which is now fixed.
 
 ## `database` (`db`)
 * Added the `database.types.has` function so that you can quickly check if a type exists in a type library by name or ordinal.
 * Added another case to `database.types.add` that allows you to add an empty type as a place-holder when you need a name, but don't have its contents yet.
-* String decoding doesn't assume the utf character sets anymore, instead they're now using the defaults that you set in the database. These have to correspond with Python's `codecs` library, if your encoding isn't in there then it'll fall back to the utf character sets for whatever the width is. (`database.get.string`)
+* String decoding doesn't assume the utf character sets anymore, instead they're now using the defaults that you set in the database. These have to correspond with Python's `codecs` library, however. if your encoding isn't in there then it'll fall back to the utf character sets for whatever the width is. (`database.get.string`)
 
 ## `function` (`func`)
 * Added the `function.block.tag` and `function.blocks.select` functions. These aren't doing anything different than a regular contents tag, but if you're working within the context of basic-blocks and need to tag or select things in a bunch of functions, it's pretty handy.
