@@ -1,7 +1,7 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
-# August 19, 2022 [dce580bcba541ef36a01bae2229655d02803c7b8](../commits/dce580bcba541ef36a01bae2229655d02803c7b8)
+# August 22, 2022 [25806bbc2ecdb8d34a2f151ac81b2098f1cabf76](../commits/25806bbc2ecdb8d34a2f151ac81b2098f1cabf76)
 This release fixes things in order to properly support Python 2.x - 3.10 and IDA 6.8 - IDA 8.0. Some minor additions with descriptions on what they affect:
 
 ## General
