@@ -1,10 +1,12 @@
 The following is a log containing (semi-)official updates. Updates don't happen too often (usually every 3-6 months) as things are only added as they're needed or requested.
 
 ***
-# August 22, 2022 [25806bbc2ecdb8d34a2f151ac81b2098f1cabf76](../commits/25806bbc2ecdb8d34a2f151ac81b2098f1cabf76)
+# August 23, 2022 [2a56e2039b446f78408a1c2614f02e2e0e291bdc](../commits/2a56e2039b446f78408a1c2614f02e2e0e291bdc)
 This release fixes things in order to properly support Python 2.x - 3.10 and IDA 6.8 - IDA 8.0. Some minor additions with descriptions on what they affect:
 
 ## General
+* Directory structure was reorganized into something a little-bit more sensical and the loader displays more useful information.
+* The loader now guarantees that the user dotfile is __always__ run after the plugin is loaded.
 * Support for all of the string types are now exposed via pythonic-types. They're extensions on top of `str` as `(str, width, length)` where "width" represents the character width to use and "length" is the length-prefix. If you don't care about the length-prefix, just use `(str, width)` and it'll assume you mean that it's null-terminated. I still think it's better to use a variable-length'd structure for these but whatever.
 * Some guards were added to symbol demangling. For some reason `idaapi.demangle_name` can still return None for a mangled symbol that is not equal to `MANGLED_UNKNOWN`. In this case, it falls back to what the original name was. This just affects tags and types which use the name when rendering.
 * All places where you can search for a name can now take packed names. Packed names are just tuples of arbitrary types which get rendered to a string. They're useful when you know you want an integer to be part of a name and don't want to explicitly render/format it (i.e. `db.name('whatever', db.offset())`. These have already existed as just variable-arg functions, so you shouldn't notice anything other than being able to use them in searches and listings.
