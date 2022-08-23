@@ -5,7 +5,7 @@ The following is a log containing (semi-)official updates. Updates don't happen 
 This release fixes things in order to properly support Python 2.x - 3.10 and IDA 6.8 - IDA 8.0. Some minor additions with descriptions on what they affect:
 
 ## General
-* Directory structure was reorganized into something a little-bit more sensical and the loader displays more useful information.
+* Directory structure was reorganized into something a little-bit more sensical and the loader displays more useful information. In case it isn't clear, feel free to drop any files you have that contain random tools you write into the "tools" or "application" directories.
 * The loader now guarantees that the user dotfile is __always__ run after the plugin is loaded.
 * Support for all of the string types are now exposed via pythonic-types. They're extensions on top of `str` as `(str, width, length)` where "width" represents the character width to use and "length" is the length-prefix. If you don't care about the length-prefix, just use `(str, width)` and it'll assume you mean that it's null-terminated. I still think it's better to use a variable-length'd structure for these but whatever.
 * Some guards were added to symbol demangling. For some reason `idaapi.demangle_name` can still return None for a mangled symbol that is not equal to `MANGLED_UNKNOWN`. In this case, it falls back to what the original name was. This just affects tags and types which use the name when rendering.
