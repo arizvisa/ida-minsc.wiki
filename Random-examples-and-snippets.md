@@ -1,5 +1,11 @@
 Ideally, you'd drop these in your `$HOME/.idapythonrc.py` file or `$YOURIDBPATH/idapythonrc.py` so that way you have access to them when you start things up.
 
+# Import/Export the names of all undefined types so that you can add them to a different database
+```
+exported = [name for ordinal, name, typeinfo in db.types.iterate(defined=False)]
+[db.types.add(name) for name in exported]
+```
+
 # Simple cfuncptr_t tools
 
 ```
