@@ -1,8 +1,14 @@
 Ideally, you'd drop these in your `$HOME/.idapythonrc.py` file or `$YOURIDBPATH/idapythonrc.py` so that way you have access to them when you start things up.
 
-# Import/Export the names of all undefined types so that you can add them to a different database
+# Import/Export the names of all undefined local types so that you can import prototypes from a different database
 ```
+# list undefined types
+db.types.list(defined=False)
+
+# save all of their names
 exported = [name for ordinal, name, typeinfo in db.types.iterate(defined=False)]
+
+# add empty types to a different database
 [db.types.add(name) for name in exported]
 ```
 
