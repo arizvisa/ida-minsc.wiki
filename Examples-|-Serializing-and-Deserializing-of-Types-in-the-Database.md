@@ -60,7 +60,7 @@ deserialized = pickle.loads(result)
 func.tag(f, '__typeinfo__', prototype)
 ``` 
 
-# Import/Export the names of all undefined local types
+# Import and Export the names of all undefined local types
 ```
 # list undefined types
 db.types.list(defined=False)
