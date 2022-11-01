@@ -68,6 +68,6 @@ db.types.list(defined=False)
 # save all of their names
 exported = [name for ordinal, name, typeinfo in db.types.iterate(defined=False)]
 
-# add empty types to a different database
+# add empty types in a different database
 [db.types.add(name) for name in exported]
 ```
