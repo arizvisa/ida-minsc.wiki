@@ -55,7 +55,7 @@ or if it's in the root directory, include the full filename.
 
 As an example, the `base/database.py` module might have a title of:
 
-    database: added blah blah function
+    base/database: added blah blah function
     
 Another example, say for `idapythonrc.py` could be:
 
@@ -96,19 +96,15 @@ autodocs will need to be backported into the `master` branch. This
 The following pull requests are desired:
 
 * Pull requests that introduce new architecture (registers or operands)
-* Pull requests involving the decompiler (I don't really like it, so
-  I have no reason to write wrappers around it)
 * Bug fixes (I did a lot of refactoring to get this to a release point.
   There's a chance I broke some things, but who knows).
 * Documentation fixes
 
-## New Versions of IDA (Tags)
+## New Versions of IDA
 
-If a new version of IDA gets release, a new tag will be created with
-a name matching the previous version of IDA that the plugin was developed
-against. This is primarily for bisecting against if something in the
-future gets broken. IDAPython's API is pretty much a moving target so
-we need all the help we can get!
+If a new version of IDA gets released and for some reason parts of the plugin do
+not work, please open an issue and report it. This plugin aims for backwards
+compatibility with all "known" versions of IDA.
 
 ## Conclusion
 
