@@ -2,6 +2,7 @@ Ideally, you'd drop these in your `$HOME/.idapythonrc.py` file or `$YOURIDBPATH/
 
 # Really terrible code to quickly generate windbg breakpoints for entry and exit of a list of functions
 ```
+stackreg = '@rsp'
 def getargs(ea):
     for name, ti, store in zip(func.args.names(ea), func.args(ea), func.args.storage(ea)):
         yield name, ti, store
@@ -27,7 +28,7 @@ def expandargs(ea):
     for name, ti, store in getargs(ea):
         fmt = table[store.size].format
         store = store + 4 if isinstance(store, location_t) else store
-        loc = fmt("@esp+{:x}".format(store.offset)) if isinstance(store, location_t) else "@{:s}".format(store.name)
+        loc = fmt("@{:s}+{:x}".format(stackreg, store.offset)) if isinstance(store, location_t) else "@{:s}".format(store.name)
         if resolvestr(ti):
             yield name, "%x->"+resolvestr(ti), [loc, loc]
         elif ti.is_ptr():
@@ -41,7 +42,7 @@ def preserveargs(ea):
     for i, (name, ti, store) in enumerate(getargs(ea)):
         if not ti.is_ptr(): continue
         store = store + 4 if isinstance(store, location_t) else store
-        loc = "@esp+{:x}".format(store.offset) if isinstance(store, location_t) else "@{:s}".format(store.name)
+        loc = "@{:s}+{:x}".format(stackreg, store.offset) if isinstance(store, location_t) else "@{:s}".format(store.name)
         yield ".if ($vvalid(poi({:s}),1)) {{r@$t{:d}=poi({:s})}}".format(loc, i, loc)
     return
 
@@ -65,7 +66,7 @@ for ea, res in db.select('export.func', 'synopsis'):
     if n.upper() != 'JSVDA' or not func.name(ea).startswith('jsvda::'):
         continue
     commands = []
-    commands.append('?poi(@esp)')
+    commands.append("?poi(@{:s})".format(stackreg))
     commands.append(prototype(ea))
     commands.extend(preserveargs(ea))
     commands.append('.push /q /r')
