@@ -59,3 +59,15 @@ Now you can deserialize your data, and apply the type information that you extra
 deserialized = pickle.loads(result)
 func.tag(f, '__typeinfo__', prototype)
 ``` 
+
+# Import/Export the names of all undefined local types
+```
+# list undefined types
+db.types.list(defined=False)
+
+# save all of their names
+exported = [name for ordinal, name, typeinfo in db.types.iterate(defined=False)]
+
+# add empty types to a different database
+[db.types.add(name) for name in exported]
+```
