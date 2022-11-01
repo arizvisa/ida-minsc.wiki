@@ -1,3 +1,4 @@
+# Exporting a structure from a database
 need to save a structure? just pickle it.
 ```
 import pickle
@@ -6,6 +7,7 @@ with open(db.config.path('somefilerelativetodatabase'), 'wb') as outfile:
     pickle.dump(st, outfile)
 ```
 
+# Importing structure into a different database
 import it into another database with:
 ```
 import pickle
@@ -13,13 +15,15 @@ with open('/path/to/somefilerelativetodatabase', 'rb') as infile:
     st = pickle.load(infile)
 ```
 
+# Save all your structures
 or do all of them.
 ```
 a = [st for st in struc.iterate()]
 pickle.dumps(a)
 ```
 
-types are natively serializable so its not too big a deal, but if you don't want to generate a .h file you can just select them with
+# Local types
+types are natively serializable so you can serialize them like that, but typically you export the local types as a C definition. However, if you don't want to generate a .h file you can just select them with
 ```
 a = [(ti, name) for index, name, ti in db.types.iterate('_*')]
 b = [(name, ti.serialize()) for ti in a]
@@ -36,6 +40,7 @@ for name, serialized in b:
     ordinal += 1
 ```
 
+# Function prototypes
 how about all structures used in any of the parameters in a function?
 ```
 f = yourfunc
@@ -46,10 +51,11 @@ for typeinfo in function.args(f):
         results.append(struc.by(typeinfo))
     continue
 prototype = func.tag(f, '__typeinfo__')
-
 serialized = pickle.dumps(results)
+```
 
-# Now you can deserialize your data, and apply the type information that you extracted from your tag to it.
+Now you can deserialize your data, and apply the type information that you extracted from your tag to it.
+```
 deserialized = pickle.loads(result)
 func.tag(f, '__typeinfo__', prototype)
 ``` 
