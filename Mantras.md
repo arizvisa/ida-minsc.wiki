@@ -2,14 +2,14 @@ This plugin tries to follow a couple of mantras and so it might help to share th
 
 * Object-oriented programming and their schemas suck as they require repeatedly
   referencing documentation. Therefore, I will avoid that style of programming
-  as often as possible
+  as often as possible.
 * Things such as long module names, namespaces, or function names take longer
   to type and thus are inherently designed to slow me down. Therefore, I will
   use aliases and shortcuts as often as possible.
 * If I'm not sure where the right function is that I need in order to perform
   some action on something that I am currently reversing. I will resolve this by
   identifying the action I'm trying to perform and use it to determine the
-  namespace that contains the functionality that I desire.
+  namespace that contains the functionality that I desire. Auto-completion is my friend.
 * I don't care to remember what parameters a particular function needs. Therefore,
   I will give the function whatever that I currently have (prioritized in order
   of scope) and allow the function to fill in what is missing according to what I
