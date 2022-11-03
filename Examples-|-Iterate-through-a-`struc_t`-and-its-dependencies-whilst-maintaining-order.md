@@ -1,4 +1,6 @@
-If you have some structure that you're trying to export to some other language/framework, but it's full of references and is dependant on a ton of other structures/enumerations/unions. You can throw a solver like the following at it so that way you can get them ordered properly when outputting them to some useful format.
+# Simple solver
+
+If you have some structure that you're trying to export to some other language/framework, but it's full of references and is dependant on a ton of other structures/enumerations/unions. You can throw a solver like the following at it so that way you can get them ordered properly before outputting them to some useful format.
 
 ```
 import pycosat
@@ -64,7 +66,10 @@ for struc in structures.results(mystruc, theirdependencies):
     print(struc)
 ```
 
+# Outputting an individual structure/union definition
+
 Useful format? Normally you'd just use `mystruc` as an object so you can iterate through members and extract types, but to get a contiguous layout of them, you can just use `structure.members(mystruc)` which will give you the offset, size, and tags for every member (including holes). There's also `structure.fragment` if you're trying to slice some part of a function frame so you can copy the exact data for some external python.
+
 ```
 print('struct ' + mystruc.name + '{')
 for offset, size, tags in structure.members(mystruc):
@@ -74,3 +79,5 @@ for offset, size, tags in structure.members(mystruc):
     print('    char %s[%d];          // %s'%(myname, size, mycomment))
 print('}')
 ```
+
+(note: For brevity, this is not tracking pointers or "complex" types. To do get the structure name for a type, you can use `struc.by` on a `member_t.typeinfo` property, pythonic types via `member_t.type`, or `db.t.array` to get information about complicated types)
