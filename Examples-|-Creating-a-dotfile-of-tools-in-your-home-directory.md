@@ -1,7 +1,7 @@
 Ideally, you'd drop these in your `$HOME/.idapythonrc.py` file or `$YOURIDBPATH/idapythonrc.py` so that way you have access to them when you start things up.
 
 # Random graph tools
-```
+```python
 import networkx as nx
 def complexity(G):
     edges = len(G.edges())
@@ -28,7 +28,7 @@ def path(G, start, stop):
 ```
 
 # Savng or loading arbitrary data in the same directory as the database
-```
+```python
 import bz2, pickle
 def load(file):
     with open(file if file.startswith('/') else db.config.path(file), 'rb') as infile:
@@ -44,7 +44,7 @@ def save(file, data):
 
 # Simple cfuncptr_t tools
 
-```
+```python
 def find_expr_addr(cfunc, cexpr):
     if cexpr.ea == idaapi.BADADDR:
         while True:
