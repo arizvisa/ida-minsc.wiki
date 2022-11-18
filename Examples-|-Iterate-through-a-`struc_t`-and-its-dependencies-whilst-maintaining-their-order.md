@@ -2,7 +2,7 @@
 
 If you have some structure that you're trying to export to some other language/framework, but it's full of references and is dependant on a ton of other structures/enumerations/unions. You can throw a solver like the following at it so that way you can get them ordered properly before outputting them to some useful format.
 
-```
+```python
 import pycosat
 class structures:
     @staticmethod
@@ -70,7 +70,7 @@ for struc in structures.results(mystruc, theirdependencies):
 
 Useful format? Normally you'd just use `mystruc` as an object so you can iterate through members and extract types, but to get a contiguous layout of them, you can just use `structure.members(mystruc)` which will give you the offset, size, and tags for every member (including holes). There's also `structure.fragment` if you're trying to slice some part of a function frame so you can copy the exact data for some external python.
 
-```
+```python
 print('struct ' + mystruc.name + '{')
 for offset, size, tags in structure.members(mystruc):
     member = mystruc.by(offset)
