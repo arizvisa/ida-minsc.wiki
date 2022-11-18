@@ -1,6 +1,6 @@
 # (Dumb) windbg breakpoint generator for all the functions you've touched
 
-```
+```python
 masmformat = lambda item: "@{:s}".format(item.name) if isinstance(item, register_t) else "@rsp+8+{:#x}".format(item.offset)
 for ea, tags in db.select('__typeinfo__'):
     if not func.within(ea): continue
@@ -22,7 +22,7 @@ for ea, tags in db.select('__typeinfo__'):
 ```
 
 Then to actually generate them so you can load them with `$><` or something similar.
-```
+```python
 for f, tags in db.selectcontents(Or=['func.entry.breakpoint', 'func.exit.breakpoint']):
     for ea, tags in func.select(f, Or=['func.entry.breakpoint', 'func.exit.breakpoint']):
         for k, v in tags.items():
@@ -30,7 +30,7 @@ for f, tags in db.selectcontents(Or=['func.entry.breakpoint', 'func.exit.breakpo
 ```
 
 # Really terrible code to generate windbg breakpoints that list input and output for entries and exits of a list of functions
-```
+```python
 stackreg = '@rsp'
 def getargs(ea):
     for name, ti, store in zip(func.args.names(ea), func.args(ea), func.args.storage(ea)):
