@@ -1,7 +1,7 @@
 # Save all the notations in some dictionaries
 
 This is the same as the `tools.tags.export()` function.
-```
+```python
 savegame = {}
 for ea, content in db.select():           # db.select queries the index which contains only "your" notations
     savegame[ea] = content
@@ -27,7 +27,7 @@ This is the same as `tools.tags.apply()` function.
 
 If you're working with a fresh database, make sure to copy your function boundaries as well so the addresses line up.
 (hint: use `function.chunks` to grab them, and `function.chunk.top` or `function.chunk.bottom` to modify them. New functions can be created with `function.new`)
-```
+```python
 for f, content in savegame2.items():
     for ea, tags in content.items():
         for k, v in tags.items():
