@@ -55,6 +55,3 @@ for ea in results:
         print(hexrays.variable.name(v, 'app','arena', offset))
     continue
 ```
-
-
-```
