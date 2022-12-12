@@ -96,9 +96,12 @@ for ea in items:
         errs.append(ea)
         continue
 
+    # get all of the variables that match our type
     iterable = ((lv,hexrays.variable.type(lv)) for lv in hexrays.variables.iterate(f))
     items = [lv for lv, ti in iterable if struc.has(ti) and '78738' in struc.by(ti).name]
     
+    # now that we have them, update their type while ensuring that we don't change
+    # the number of dereferences for any pointers.
     for lvar in items:
         ti = hexrays.variable.type(lvar)
         c = ptrcount(ti)
