@@ -84,3 +84,25 @@ for ea in db.functions.iterate(decompiled=True):
         print(hex(ea), func.type(ea))
     continue
 ```
+
+# iterate through our results, find the variable again, and update its type.
+```
+newstruc = struc.search('*OSEG')
+items, errs = res, []
+for ea in items:
+    try:
+        f = hexrays.function(ea)
+    except Exception as E:
+        errs.append(ea)
+        continue
+
+    iterable = ((lv,hexrays.variable.type(lv)) for lv in hexrays.variables.iterate(f))
+    items = [lv for lv, ti in iterable if struc.has(ti) and '78738' in struc.by(ti).name]
+    
+    for lvar in items:
+        ti = hexrays.variable.type(lvar)
+        c = ptrcount(ti)
+        newti = ptrmake(newstruc, c)
+        print(hex(ea), hexrays.variable.type(lvar, newti), newti, hexrays.variable.repr(lvar))
+    continue
+```
