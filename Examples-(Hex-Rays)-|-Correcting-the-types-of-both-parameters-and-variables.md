@@ -1,6 +1,6 @@
 
 # Identify typed functions that point to a structure as one of its parameters
-```
+```python
 res, err=[], []
 
 # iterate through all typed functions
@@ -24,7 +24,7 @@ for ea in db.functions.iterate(typed=True):
 ```
 
 # General utilities for interacting with tinfo_t pointers.
-```
+```python
 def ptrcount(ti, aggro=0):
     if not ti.is_ptr():
         return aggro
@@ -39,7 +39,7 @@ def ptrmake(ti, aggro=0):
 ```
 
 # Update all collected parameters with the new structure
-```
+```python
 newstruct = struc.search('*OSEG')
 items = res
 for ea, i in items:
@@ -58,7 +58,7 @@ for ea, i in items:
 
 # Iterate through all the decompiled functions and look for any variables matching our wanted type
 
-```
+```python
 res, err = [], []
 
 # iterate through all functions that have been decompiled
@@ -86,7 +86,8 @@ for ea in db.functions.iterate(decompiled=True):
 ```
 
 # iterate through our results, find the variable again, and update its type.
-```
+
+```python
 newstruc = struc.search('*OSEG')
 items, errs = res, []
 for ea in items:
