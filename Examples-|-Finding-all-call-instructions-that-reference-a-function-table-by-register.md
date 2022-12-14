@@ -18,9 +18,44 @@ for ea in db.x.up(table):
     ops_written_to = ins.ops_write(ea)
     regs_written_to = [op for op in ops_written_to if isinstance(op, register_t)]
 
-    # find the next instruction that executes something using our register
-    target = db.nextreg(ea, while_not_sentinel, *regs_written_to, execute=True)
+    # find the next instruction that reads or executes something using our register
+    target = db.nextreg(ea, while_not_sentinel, *regs_written_to, read=True, execute=True)
 
-    # tag it so that if we need to correct places where we stopped at a CF_STOP instruction, we can go back and fix things.
-    db.tag(target, 'libIdaTable.call', table))
+    # tag it with the register name and start address so that if we need to correct, we have a place to start.
+    reg, = regs_written_to
+    tag = reg.name, ea
+    db.tag(target, 'libIdaTable.call', tag)
+```
+
+# Check our results to see which ones landed on an unconditional branch and resume our search
+```python
+tag = 'libIdaTable.call'
+
+results = []
+for f, _ in db.selectcontents(tag):
+    for ea, res in func.select(f, tag):
+
+        # if it's not a call, then unpack the register and our start address to save to a list
+        if not ins.type.call(ea):
+            reg, start = res[tag]
+            results.append((ea, reg))
+        continue
+    continue
+
+# print them out, and then filter our list for any instructions that don't use our register whatsoever
+print('\n'.join(map(db.disasm, map(first, results))))
+results = [(ea, reg) for ea, reg in results if not ins.ops_register(ea, reg)]
+
+for ea, reg in results:
+    while_not_sentinel = lambda ea: not ins.type.sentinel(ea)
+
+    # follow the branch that we landed on and grab what it points to
+    branch_tgt = ins.op(ea, 0)
+
+    # find the next time the reg is either read from or executed
+    target = db.nextreg(branch_tgt, while_not_sentinel, reg, read=True, execute=True)
+    
+    # now we can move our tag from the old location to the new one.
+    oldtag = db.tag(ea, 'libIdaTable.call', None)
+    db.tag(target, 'libIdaTable.call', oldtag)
 ```
