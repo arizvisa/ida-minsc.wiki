@@ -114,7 +114,7 @@ symbolname = db.name(table)
 candidates = {}
 for f in not_branch:
     candidates[f] = set()
-    for item in hexrays.tree.match('({:s}[_])(_);'.format(symbolname)):
+    for item in hexrays.tree.match(f, '({:s}[_])(_);'.format(symbolname)):
         ea = hexrays.tree.address(item)
         candidates[f].add(ea)
     continue
