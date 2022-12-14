@@ -1,6 +1,6 @@
 # Check that all of our references to the data aren't anything too crazy
 ```python
-table = db.address('gpf_libIdaTable_3656c0)
+table = db.address('gpf_libIdaTable_3656c0')
 for ea in db.up(table):
     if not database.type.code(ea): print(db.disasm(ea), 'is not referencing an instruction')
     elif ins.mnemonic(ea) != 'lea': print(db.disasm(ea), 'is unexpected')
@@ -32,6 +32,8 @@ for ea in db.x.up(table):
 tag = 'libIdaTable.call'
 
 results = []
+
+# we really should be using list comprehensions by now
 for f, _ in db.selectcontents(tag):
     for ea, res in func.select(f, tag):
 
@@ -58,4 +60,73 @@ for ea, reg in results:
     # now we can move our tag from the old location to the new one.
     oldtag = db.tag(ea, 'libIdaTable.call', None)
     db.tag(target, 'libIdaTable.call', oldtag)
+```
+
+# Check to see what we've missed so that we can correct the rest of the manually
+```python
+
+def selectall(*tags):
+    '''because some people can't read list comprehensions'''
+    for f, _ in db.selectcontents(*tags):
+        for ea, res in func.select(f, *tags):
+            yield ea, res
+        continue
+    return
+
+# find all our results again
+missed, not_branch = [], []
+for ea, res in selectall('libIdaTable.call'):
+    reg, start = res['libIdaTable.call']
+
+    # gather instructions that don't actually use our register
+    if not ins.ops_register(ea, reg):
+        missed.append(ea)
+
+    # gather instructions that aren't referencing a branch or call (might be loaded into another reg)
+    if not ins.type.call(ea) and not ins.type.branch(ea):
+        not_branch.append(ea)
+    continue
+
+# output the things that we missed
+for ea in missed:
+    reg, start = db.tag(ea, 'libIdaTable.call')
+    print(db.disasm(start), reg, db.disasm(ea))
+
+    # maybe we can bruteforce finding the register being used to execute something
+    for opref in func.register(start, reg, execute=True):
+        print(hex(start), reg, db.disasm(opref))
+    continue
+
+# find all non-branches that are being stored to a non-register (probably a local)
+for ea in not_branch:
+    if all(not isinstance(op, register_t) for op in ins.ops_write(ea)):
+        print(db.disasm(ea))
+    continue
+```
+
+# Giving up and using Hex-Rays since there's too many results
+```
+import hexrays
+table = db.address('gpf_libIdaTable_3656c0')
+symbolname = db.name(table)
+
+# collect all ctree matches that look like "(symbol[index])(...)" and only care about their address
+candidates = {}
+for f in not_branch:
+    candidates[f] = set()
+    for item in hexrays.tree.match('({:s}[_])(_);'.format(symbolname)):
+        ea = hexrays.tree.address(item)
+        candidates[f].add(ea)
+    continue
+
+# we could check them with something like
+everything = [ [(ea, item) for item in items] for ea, items in candidates.items() ]
+print('\n'.join("{:s}\t\t{:s}".format(db.disasm(ea, comments=True), db.disasm(item)) for ea, item in itertools.chain(*everything)))
+
+# but we don't care anymore, and so we move the tag blindly
+for ea, items in candidates.items():
+    tag = db.tag(ea, 'libIdaTable.call', None)
+    for call in items:
+        db.tag(ea, 'libIdaTable.call', tag)
+    continue
 ```
