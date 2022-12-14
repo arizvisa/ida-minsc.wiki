@@ -104,8 +104,8 @@ for ea in not_branch:
     continue
 ```
 
-# Giving up and using Hex-Rays since there's too many results
-```
+# Giving up and using Hex-Rays since still too many results
+```python
 import hexrays
 table = db.address('gpf_libIdaTable_3656c0')
 symbolname = db.name(table)
