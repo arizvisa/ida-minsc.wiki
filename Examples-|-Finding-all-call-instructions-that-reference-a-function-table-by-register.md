@@ -104,7 +104,7 @@ for ea in not_branch:
     continue
 ```
 
-# Giving up and use Hex-Rays since there's still too many results
+# Give up and use Hex-Rays since there's still too many results
 ```python
 import hexrays
 table = db.address('gpf_libIdaTable_3656c0')
