@@ -22,6 +22,5 @@ for ref in func.up(ins.op_ref(0)):
 for ref in func.up(ins.op_ref(0)):
     print(db.get(ins.op_ref(func.x.args(ref)[1], 0)) if isinstance(ins.op(func.x.args(ref)[1],0),int) else 'no '+db.disasm(ref))
 
-# or if you're a psycho (combining map, filter, function composition, itertools.chain, and functools.partial)
-print('\n'.join(map(fcompose(ins.op_ref, db.get), filter(fcompose(ins.op, finstance(int)), ichain(*map(fcompose(fpartial(func.x.arg, 0), ins.ops_constant), func.up(ins.op_ref(0))))))))
-```
+# or if you're a psycho (combining map, function composition, itertools.chain, and functools.partial)
+print('\n'.join(map(fcompose(ins.op_ref, db.get), ichain(*map(fcompose(fpartial(func.x.arg, 0), ins.ops_constant), func.up(ins.op_ref(0)))))))```
