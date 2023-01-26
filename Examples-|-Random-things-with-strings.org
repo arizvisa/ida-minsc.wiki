@@ -27,7 +27,7 @@ Or if you're a psycho, you can combine `map` with function composition, `itertoo
 ```
 print('\n'.join(map(fcompose(ins.op_ref, db.get), ichain(*map(fcompose(fpartial(func.x.arg, 1), ins.ops_constant), func.up(ins.op_ref(0)))))))
 
-func.up(ins.op_ref(ea, 0))                              # return all calls to the function being called
-fcompose(fpartial(func.x.arg, 1), ins.ops_immediate)    # return an opref_t for every immediate operand at a given address
-fcompose(ins.op_ref, db.get)                            # get the target of an operand via an opref_t (should be a string)
+func.up(ins.op_ref(ea, 0))                              # return all calls to the function being called (operand #0)
+fcompose(fpartial(func.x.arg, 1), ins.ops_immediate)    # return instruction address of parameter #1, convert that to an opref_t for every immediate operand
+fcompose(ins.op_ref, db.get)                            # return target of opref_t, get whatever is at the address that's returned
 ```
