@@ -21,8 +21,10 @@ for ref in func.up(ins.op_ref(0)):
 # or do it (poorly) in 2 lines
 for ref in func.up(ins.op_ref(0)):
     print(db.get(ins.op_ref(func.x.args(ref)[1], 0)) if isinstance(ins.op(func.x.args(ref)[1],0),int) else 'no '+db.disasm(ref))
+```
 
-# or if you're a psycho (combining map, function composition, itertools.chain, and functools.partial)
+Or if you're a psycho, you can combine `map` with function composition, `itertools.chain`, and `functools.partial`.
+```
 print('\n'.join(map(fcompose(ins.op_ref, db.get), ichain(*map(fcompose(fpartial(func.x.arg, 1), ins.ops_constant), func.up(ins.op_ref(0)))))))
 
 ## in that line, the secret is ops_constant, which returns an opref_t for every immediate in an instruction operand
