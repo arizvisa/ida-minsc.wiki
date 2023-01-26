@@ -22,9 +22,6 @@ for ref in func.up(ins.op_ref(0)):
 for ref in func.up(ins.op_ref(0)):
     print(db.get(ins.op_ref(func.x.args(ref)[1], 0)) if isinstance(ins.op(func.x.args(ref)[1],0),int) else 'no '+db.disasm(ref))
 
-# prolly a better way (w/ map and functools.partial)
-for ref in map(fpartial(func.x.arg, 1), func.up(ins.op_ref(0))):
-    consts = ins.ops_constant(ref)
-    if all(isinstance(value, int) for value in map(ins.op, consts)): print('\n'.join(map(db.get, map(ins.op_ref, consts))))
-    else: print('no',db.disasm(ref))
+# or if you're a psycho (combining map, filter, function composition, itertools.chain, and functools.partial)
+print('\n'.join(map(fcompose(ins.op_ref, db.get), filter(fcompose(ins.op, finstance(int)), ichain(*map(fcompose(fpartial(func.x.arg, 0), ins.ops_constant), func.up(ins.op_ref(0))))))))
 ```
