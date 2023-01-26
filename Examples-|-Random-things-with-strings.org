@@ -1,5 +1,5 @@
 # Printing out strings referenced by some function parameter
-Sometimes you want all the strings used by some function.
+Sometimes you want all the strings used as a parameter to some function call.
 
 ```
 ea = ins.op_ref(0)                         # wanted references to the call instruction i have highlighted
