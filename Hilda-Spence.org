@@ -23,5 +23,12 @@ for ref in func.up(ins.op_ref(0)):
     print(db.get(ins.op_ref(func.x.args(ref)[1], 0)) if isinstance(ins.op(func.x.args(ref)[1],0),int) else 'no '+db.disasm(ref))
 
 # or if you're a psycho (combining map, function composition, itertools.chain, and functools.partial)
-print('\n'.join(map(fcompose(ins.op_ref, db.get), ichain(*map(fcompose(fpartial(func.x.arg, 0), ins.ops_constant), func.up(ins.op_ref(0)))))))
+print('\n'.join(map(fcompose(ins.op_ref, db.get), ichain(*map(fcompose(fpartial(func.x.arg, 1), ins.ops_constant), func.up(ins.op_ref(0)))))))
+
+## in that line, the secret is ops_constant, which returns an opref_t for every immediate in an instruction operand
+func.up(ins.op_ref(ea, 0))                              # return all calls to the function being called
+fcompose(fpartial(func.x.arg, 1), ins.ops_immediate)    # return an opref_t for every immediate operand at a given address
+fcompose(ins.op_ref, db.get)                            # get the target of an operand via an opref_t (should be a string)
+
+## afterwards it's just chaining the results together and joining them with a newline.
 ```
