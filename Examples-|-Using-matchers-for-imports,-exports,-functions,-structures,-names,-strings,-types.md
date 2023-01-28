@@ -1,3 +1,12 @@
+# Listing random things for random reasons
+Need to list all functions that the disassembler failed at calculating the stack pointer for? Perhaps you're a decompiler perfectionist and want to see how much work is left? Want to check how much damage Lumina did when applying it to your database?
+
+```
+db.functions.list(problems=True)
+db.functions.list(decompiled=False)
+db.functions.list(lumina=True)
+```
+
 # Tagging all exports
 Not too useful, but at least you know all functions that are exported by hovering over it.
 ```
