@@ -1,0 +1,20 @@
+# Tagging all exports
+Not too useful, but at least you know all functions that are exported by hovering over it.
+```
+for i, ea in enumerate(db.exports.iterate()):
+    func.tag(ea, 'export', i)
+```
+
+# Tagging all exports that are not functions
+Ah, but then you realize that not all things exported are functions. So we'll reassign the tag for "export" to "export.data" and filter the exports for things that are not functions.
+```
+for ea in db.exports.iterate(function=False):
+    db.tag(ea, 'export.data', db.tag(ea, 'export', None))
+```
+
+# Tagging all exports that are not functions where the tags are incomplete
+Turns out that you made an assumption that every export is at a different address. Your disassembler, however, might create a structure that results in more than one export being at the same address. This results in that `db.tag(ea, 'export', None)` call raising an exception, interrupting the work we've done. This is fine, we'll just go back through our exports that are not functions, and iterate through the ones where we haven't changed the tag from "export" to "export.data".
+```
+for ea in db.exports.iterate(tagged='export', function=False):
+    db.tag(ea, 'export.data', db.tag(ea, 'export', None))
+```
