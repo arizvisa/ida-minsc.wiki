@@ -1,10 +1,14 @@
 # Listing random things for random reasons
-Need to list all functions that the disassembler failed at calculating the stack pointer for? Perhaps you're a decompiler perfectionist and want to see how much work is left? Want to check how much damage Lumina did when applying it to your database?
+Need to list all functions that the disassembler failed at calculating the stack pointer for? Perhaps you're a decompiler perfectionist and want to see how much work is left? Want to check how much damage Lumina did when applying it to your database? Maybe you have a module and a list of ordinal numbers that you want to see the imports for. 
 
 ```
 db.functions.list(problems=True)
 db.functions.list(decompiled=False)
 db.functions.list(lumina=True)
+db.imports.list(module='*.ocx', ordinal=range(100,200))
+db.types.list(name='*::*', defined=False)
+db.types.list(enumeration=True)
+db.names.list(function=False, imports=False, typed=True)
 ```
 
 # Tagging all exports
