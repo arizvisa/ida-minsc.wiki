@@ -17,4 +17,6 @@ Turns out that you made an assumption that every export is at a different addres
 ```
 for ea in db.exports.iterate(tagged='export', function=False):
     db.tag(ea, 'export.data', db.tag(ea, 'export', None))
+
+db.exports.list(tagged={'export', 'export.data'})
 ```
