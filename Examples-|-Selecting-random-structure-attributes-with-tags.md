@@ -25,3 +25,24 @@ This logic "seems" inverted because it lets you easily select the structures in 
 mystrucs = [st for st, tags in struc.select('__typeinfo__')]
 saved = pickle.dumps(mystruc)
 ```
+
+# Creating a single union for multiple structures
+Say you've created multiple structures referencing the same field not realizing that they should've been a union.
+```
+# first manually select each of them, commenting^Wtagging them with "[thisone] 1"
+newstruc = struc.new('vobject', 'suffix', union=True)
+index = 0
+for st, tags in struc.select('thisone'):
+    if tags['thisone'] == 1:
+        newstruc.add(('member', index), st.typeinfo)
+    continue
+```
+
+# Being a dick?
+Say you have no idea what kind of pointer you want...
+```
+lol = struc.new('megapointer', union=True)
+for st, _ in struc.select():
+    lol.add(('field', len(lol.members)), db.types.pointer(st))
+print(lol.members)
+```
