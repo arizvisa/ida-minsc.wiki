@@ -1,7 +1,7 @@
 # Printing out strings referenced by some function parameter
 Sometimes you want all the strings used as a parameter to some function call.
 
-```
+```python
 ea = ins.op_ref(0)                         # wanted references to the call instruction i have highlighted
 func.arg(ea, 1, 'const char*')             # make sure the function has its arg typed
 for ref in func.up(ins.op_ref(0)):
@@ -24,7 +24,7 @@ for ref in func.up(ins.op_ref(0)):
 ```
 
 Or if you're a psycho, you can combine `map` with function composition, `itertools.chain`, and `functools.partial`. In this line, the secret is `ins.ops_immediate`, which returns an `opref_t` for every immediate in an instruction's operands. Afterwards it's just chaining the results together and joining them with a newline.
-```
+```python
 print('\n'.join(map(fcompose(ins.op_ref, db.get), ichain(*map(fcompose(fpartial(func.x.arg, 1), ins.ops_constant), func.up(ins.op_ref(0)))))))
 
 func.up(ins.op_ref(ea, 0))                              # return all calls to the function being called (operand #0)
