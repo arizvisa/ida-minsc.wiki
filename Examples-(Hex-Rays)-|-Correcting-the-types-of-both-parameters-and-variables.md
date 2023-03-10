@@ -25,17 +25,19 @@ for ea in db.functions.iterate(typed=True):
 
 # General utilities for interacting with tinfo_t pointers.
 ```python
-def ptrcount(ti, aggro=0):
+def ptrcount(ti, count=0):
+    '''count the number of times a type may be dereferenced (the number of "*").'''
     if not ti.is_ptr():
-        return aggro
+        return count
     ti = db.types.dereference(ti)
-    return ptrcount(ti, aggro + 1)
+    return ptrcount(ti, count + 1)
 
-def ptrmake(ti, aggro=0):
-    if aggro <= 0:
+def ptrmake(ti, count=0):
+    '''turn the typeinfo into a pointer with the given number of "*".'''
+    if count <= 0:
         return ti
     ti = db.types.pointer(ti)
-    return ptrmake(ti, aggro - 1)
+    return ptrmake(ti, count - 1)
 ```
 
 # Update all collected parameters with the new structure
