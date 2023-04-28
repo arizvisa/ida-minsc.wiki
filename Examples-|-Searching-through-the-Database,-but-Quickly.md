@@ -28,4 +28,33 @@ for ea in filtered_candidates:
 
 # of course this can be done with a list comprehension
 results = [ea for ea in filtered_candidates if any(ins.op(ref).offset == index for ref in ins.ops_read(ea) if 'x' in ref)]
+
+# show your work
+for ea in results:
+    print(db.disasm(ea))
+```
+
+# Searching all instructions for a store to some specific offset
+This is essentially the same as the previous topic, except we filter it a little bit differently.
+```python
+# first we need a value and some range to search, but let's do it backwards.
+left, right = db.top(), db.bottom()
+value = 0x5c
+
+# now we can grab all the addresses using this value, but backwards.
+Fstep = functools.partial(db.a.prevbyte, value)
+candidates = db.address(bottom, top, Fstep)
+
+# then we can filter them for only addresses representing instructions
+filtered_candidates = [ea for ea in candidates if db.type.code(ea)]
+
+# and then use a list-comprehension to find all writes (w) to an operand
+writes = [ea for ea in filtered_candidates if any('w' in ref for ref in ins.ops_write(ea) if isinstance(ins.op(ref), tuple))]
+
+# and finish by checking the operand for a specific value
+results = [ea for ea in writes if any(ins.op(ref).offset in {value} for ref in ins.ops_write(ea)]
+
+# show your moves
+for ea in results:
+    print(db.disasm(results))
 ```
