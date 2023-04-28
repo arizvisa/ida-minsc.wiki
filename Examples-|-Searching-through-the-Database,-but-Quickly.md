@@ -52,7 +52,7 @@ filtered_candidates = [ea for ea in candidates if db.type.code(ea)]
 writes = [ea for ea in filtered_candidates if any('w' in ref for ref in ins.ops_write(ea) if isinstance(ins.op(ref), tuple))]
 
 # and finish by checking the operand for a specific value
-results = [ea for ea in writes if any(ins.op(ref).offset in {value} for ref in ins.ops_write(ea)]
+results = [ea for ea in writes if any(ins.op(ref).offset in {value} for ref in ins.ops_write(ea))]
 
 # show your moves
 for ea in results:
